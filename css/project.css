@@ -40,7 +40,7 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; }
   font-weight: 500; font-size: calc(16 * var(--p)); line-height: calc(22.895 * var(--p));
   letter-spacing: calc(1.12 * var(--p)); color: var(--muted); text-transform: uppercase;
 }
-.body-text { font-size: calc(16 * var(--p)); line-height: calc(26 * var(--p)); color: var(--body); }
+.body-text { font-size: max(14px, calc(16 * var(--p))); line-height: max(22.75px, calc(26 * var(--p))); color: var(--body); }   /* never below 14px on desktop (the scaled 16 tops out at ~13.3px) */
 .body-text + .body-text { margin-top: calc(26 * var(--p)); }
 .h2 { font-weight: 500; font-size: calc(30 * var(--p)); line-height: calc(34 * var(--p)); letter-spacing: calc(-0.6 * var(--p)); color: var(--ink); }
 .tags { display: flex; gap: calc(8 * var(--p)); margin: 0; padding: 0; list-style: none; }
@@ -212,6 +212,8 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; }
 }
 .rail::-webkit-scrollbar { display: none; }
 .rail.is-dragging { scroll-snap-type: none; }
+/* grab hand with a mouse (the gallery can be pulled sideways; js/project.js) */
+@media (hover: hover) and (pointer: fine) { .rail { cursor: grab; } .rail.is-dragging { cursor: grabbing; } }
 .rail.is-dragging * { pointer-events: none; }
 .rail__item { flex: 0 0 calc(942 * var(--p)); scroll-snap-align: start; }
 .rail__item img { width: 100%; height: calc(609 * var(--p)); object-fit: cover; border-radius: calc(32.49 * var(--p)); -webkit-user-drag: none; }
@@ -262,6 +264,8 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; }
   transform: translateX(calc(50vw - 603 * var(--p) - 526 * var(--t)));   /* before the script runs: as in Figma */
 }
 .ticker__track.is-running { animation: ticker var(--dur) linear infinite backwards; will-change: transform; }
+/* hovering a card (mouse only) stops the whole gallery; it carries on from the same spot when the cursor leaves the cards */
+@media (hover: hover) and (pointer: fine) { .ticker:has(.ticker__card:hover) .ticker__track { animation-play-state: paused; } }
 @keyframes ticker { from { transform: translateX(var(--from)); } to { transform: translateX(calc(var(--from) - var(--set))); } }
 .ticker__card {
   position: relative; flex: none; margin: 0; height: calc(409 * var(--t));

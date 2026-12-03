@@ -75,8 +75,8 @@
   .logo:hover .logo__plus { transform: rotate(90deg); }
   .logo__cat, .logo__a, .logo__plus { display: block; }
   .tagline {
-    position: absolute; left: calc(var(--col) + 15 * var(--u)); top: calc(129 * var(--u)); width: calc(108.711 * var(--u));
-    margin: 0; font-weight: 500; font-size: calc(8.526 * var(--u)); line-height: calc(12.5 * var(--u));
+    position: absolute; left: calc(var(--col) + 15 * var(--u)); top: calc(129 * var(--u)); width: calc(121.46 * var(--u));
+    margin: 0; font-weight: 500; font-size: calc(9.526 * var(--u)); line-height: calc(13.966 * var(--u));   /* 1px bigger than Figma (8.526/12.5); width grown by the same ratio so it still breaks after "designer" */
     color: var(--muted); text-transform: uppercase; z-index: 5;
   }
 
@@ -298,6 +298,8 @@
   .project__cta {
     display: inline-flex; align-items: center;
     padding: calc(10 * var(--p) - 1px) calc(14 * var(--p) - 1px);   /* Figma draws the border inside the 34px */
+    /* capitals sit high in the line box, so move the text down 1p (same total height) to look centred */
+    padding-top: calc(11 * var(--p) - 1px); padding-bottom: calc(9 * var(--p) - 1px);
     border: 1px solid #363636; border-radius: 100px; background: #fff; color: #363636;
     font-size: calc(12 * var(--p)); line-height: calc(14 * var(--p)); letter-spacing: calc(0.18 * var(--p)); font-weight: 500;
   }
@@ -398,7 +400,7 @@
     .project__client { font-size: 14px; letter-spacing: 1px; }
     .project__name { font-size: 24px; line-height: 30px; letter-spacing: -0.02em; }
     .project__desc { font-size: 16px; line-height: 26px; }
-    .project__cta { margin-top: 8px; padding: 11px 16px; }  }
+    .project__cta { margin-top: 8px; padding: 12px 16px 10px; }  }
 
   /* ---------- Below the projects: image strip, testimonials, tools ----------
      Same scale as the project list: 1 Figma px = 1p on the 1440 canvas, capped at 1×. */

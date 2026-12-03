@@ -31,7 +31,8 @@
     measure(); addEventListener('resize', measure); document.fonts && document.fonts.ready.then(measure);
     const wrap = v => half ? ((v % half) - half) % half : v;   // keeps x between -half and 0
 
-    strip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovered = true; });
+    // stops only while the cursor is on a photo (not on the gaps between them), like the case-study galleries
+    strip.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') hovered = !!e.target.closest('.strip__card'); });
     strip.addEventListener('pointerleave', () => { hovered = false; });
     strip.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;

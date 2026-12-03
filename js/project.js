@@ -148,7 +148,8 @@
         track.classList.remove('is-running');
         track.replaceChildren(...originals[i]);
         const set = track.getBoundingClientRect().width;            // one full set, including the gap after it
-        const copies = Math.ceil(ticker.clientWidth / set) + 1;
+        // enough copies to fill the screen even at the far end of a loop (the row starts up to one set to the left)
+        const copies = Math.ceil(ticker.clientWidth / set) + 2;
         for (let c = 1; c < copies; c++) originals[i].forEach(card => {
           const copy = card.cloneNode(true);
           copy.setAttribute('aria-hidden', 'true');
@@ -254,29 +255,59 @@
     apply();
   });
 
-  /* ---------- Drag-to-scroll galleries (touch already scrolls natively) ---------- */
+  /* ---------- Drag-to-scroll galleries (touch already scrolls natively) ----------
+     With a mouse: grab hand, the gallery follows the hand, and on release it glides to the nearest image
+     (a quick flick carries on to the next one in that direction), like the testimonials on the landing page. */
   document.querySelectorAll('.rail').forEach(rail => {
-    let startX = 0, startScroll = 0, moved = false, down = false;
+    let drag = null, moved = false, restore;
+    // where the gallery can come to rest: each image lined up with the text column (its snap position)
+    const stops = () => {
+      const r = rail.getBoundingClientRect(), pad = parseFloat(getComputedStyle(rail).scrollPaddingLeft) || 0;
+      const max = rail.scrollWidth - rail.clientWidth;
+      return [...rail.children].filter(c => getComputedStyle(c).scrollSnapAlign !== 'none')
+        .map(c => Math.max(0, Math.min(max, rail.scrollLeft + c.getBoundingClientRect().left - r.left - pad)));
+    };
     rail.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      down = true; moved = false; startX = e.clientX; startScroll = rail.scrollLeft;
+      clearTimeout(restore);
+      drag = { x: e.clientX, left: rail.scrollLeft, v: 0, t: performance.now() }; moved = false;
     });
     addEventListener('pointermove', e => {
-      if (!down) return;
-      const dx = e.clientX - startX;
-      if (!moved && Math.abs(dx) > 4) { moved = true; rail.classList.add('is-dragging'); }
-      if (moved) rail.scrollLeft = startScroll - dx;
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!moved) {
+        if (Math.abs(dx) < 4) return;
+        moved = true; rail.classList.add('is-dragging');
+      }
+      const now = performance.now(), before = rail.scrollLeft;
+      rail.scrollLeft = drag.left - dx;
+      drag.v = (rail.scrollLeft - before) / Math.max(16, now - drag.t);   // px per ms
+      drag.t = now;
     });
     addEventListener('pointerup', () => {
-      if (!down) return;
-      down = false;
-      if (moved) {
-        // let snapping take over again from where the drag ended
-        const x = rail.scrollLeft;
-        rail.classList.remove('is-dragging');
-        rail.scrollLeft = x;
+      if (!drag) return;
+      const d = drag; drag = null;
+      if (!moved) return;
+      const x = rail.scrollLeft;
+      const all = stops();
+      if (all.length < 2) { rail.classList.remove('is-dragging'); rail.style.scrollSnapType = 'none'; rail.scrollLeft = x; restore = setTimeout(() => { rail.style.scrollSnapType = ''; }, 50); return; }   // one wide image: stays where you let go
+      const w = all.length > 1 ? Math.abs(all[1] - all[0]) : rail.clientWidth;
+      const flick = performance.now() - d.t < 80 ? Math.max(-w * .6, Math.min(w * .6, d.v * 200)) : 0;   // one image at most
+      const aim = x + flick;
+      const nearest = v => all.reduce((best, s) => Math.abs(s - v) < Math.abs(best - v) ? s : best, all[0]);
+      let to = nearest(aim);
+      // a deliberate pull (a sixth of an image or more) always moves on, even if it wasn't past halfway
+      const from = nearest(d.left), pulled = x - d.left;
+      if (to === from && Math.abs(pulled) > w / 6) {
+        const i = all.indexOf(from) + Math.sign(pulled);
+        if (i >= 0 && i < all.length) to = all[i];
       }
+      rail.classList.remove('is-dragging');
+      rail.style.scrollSnapType = 'none'; rail.scrollLeft = x;          // snapping off while it glides
+      rail.scrollTo({ left: to, behavior: reduce ? 'auto' : 'smooth' });
+      restore = setTimeout(() => { rail.style.scrollSnapType = ''; }, 700);
     });
+    rail.addEventListener('dragstart', e => e.preventDefault());       // no ghost image when pulling a photo
     // a drag shouldn't count as a click on a link inside the rail
     rail.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
   });
