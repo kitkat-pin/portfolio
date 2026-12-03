@@ -1,6 +1,6 @@
 /* =====================================================================
    Project (case study) pages — shared styles
-   Used by project1.html (and later project2.html, …).
+   Used by every case study page (blym.html, waitrose.html, …).
    Scale: 1 Figma px = 1p on a 1440px-wide canvas, capped at 1.25×.
    Phones (≤767px) get their own layout at the bottom of this file.
    ===================================================================== */
@@ -117,11 +117,11 @@ h1, h2, h3, p { margin: 0; font-weight: inherit; }
 .overview { margin-top: calc(212 * var(--p)); display: flex; align-items: flex-start; gap: calc(110 * var(--p)); }
 .overview__image { flex: 0 0 calc(619 * var(--p)); height: calc(274 * var(--p)); }
 .overview__image img { width: 100%; height: 100%; object-fit: contain; }
-/* Blym (project1) has a video here instead: 600px wide, 16:9 like the video; the text stays where it was */
+/* Blym has a video here instead: 600px wide, 16:9 like the video; the text stays where it was */
 .overview:has(.overview__video) { gap: calc(129 * var(--p)); }
 .overview__image.overview__video { flex-basis: calc(600 * var(--p)); height: auto; aspect-ratio: 16 / 9; }
 .overview__video .overview__play img { object-fit: cover; display: block; }
-/* Overview video (project1): the preview is a button — the card grows like the homepage project cards,
+/* Overview video (Blym): the preview is a button — the card grows like the homepage project cards,
    and the play icon turns from dark glass to white (like the homepage arrow circle) */
 .overview__play {
   position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer;

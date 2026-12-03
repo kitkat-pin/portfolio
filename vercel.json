@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/project1", "destination": "/blym", "permanent": true },
+    { "source": "/index", "destination": "/", "permanent": true }
+  ]
+}

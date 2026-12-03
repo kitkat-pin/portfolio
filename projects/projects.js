@@ -4,12 +4,12 @@
 // To add a project: make a new folder with its thumb.png, then copy one block below and edit it.
 window.PROJECTS = [
   {
-    image: 'projects/project1/thumb.webp',
+    image: 'projects/blym/thumb.webp',
     client: 'BLYM',
     title: 'Making an AI tool easier to use',
     tags: ['AI', 'SAAS', '2025/26'],
     description: 'Making powerful AI feel simple, approachable, and genuinely useful, from the first click to the final article.',
-    link: 'project1.html',
+    link: 'blym.html',
   },
   {
     image: 'projects/waitrose/thumb.webp',

@@ -24,7 +24,7 @@ window.CASE_STUDIES = [
   {
     client: 'BLYM',
     title: 'Making an AI tool easier to use',
-    thumb: 'projects/project1/thumb.webp',
-    link: 'project1.html',
+    thumb: 'projects/blym/thumb.webp',
+    link: 'blym.html',
   },
 ];

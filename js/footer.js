@@ -11,7 +11,7 @@
     buttons: [
       { label: 'Let’s talk →',  href: 'mailto:ola.catia.santos@gmail.com', primary: true },
       { label: 'LinkedIn ↗',    href: 'https://www.linkedin.com/in/pinxai/', external: true },
-      { label: 'Download CV',   href: '#' },                         // TODO: path to your CV file
+      { label: 'Download CV',   href: 'assets/CATSantosCV.pdf', download: 'CATSantosCV.pdf' },
     ],
     backToTop: 'Back to top ↑',
     // bottom bar, right side (Figma 186:7034): "Jean" and "Van Damme" are struck through
@@ -46,7 +46,7 @@
           ${FOOTER.headline.map(esc).join('<br>')}
         </p>
         <div class="footer-contact__buttons" data-reveal style="--d:.1s">
-          ${FOOTER.buttons.map(b => `<a class="pill${b.primary ? ' pill--primary' : ''}" href="${esc(b.href)}"${b.external ? ' target="_blank" rel="noopener"' : ''}>${esc(b.label)}</a>`).join('')}
+          ${FOOTER.buttons.map(b => `<a class="pill${b.primary ? ' pill--primary' : ''}" href="${esc(b.href)}"${b.external ? ' target="_blank" rel="noopener"' : ''}${b.download ? ` download="${esc(b.download)}"` : ''}>${esc(b.label)}</a>`).join('')}
         </div>
       </section>
 
