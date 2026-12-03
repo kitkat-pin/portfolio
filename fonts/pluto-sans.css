@@ -1,0 +1,7 @@
+/* Pluto Sans (HVD Fonts), self-hosted. Only the weights the site uses.
+   .woff2 converted from the desktop .otf files (originals are in Pluto Sans.zip). */
+@font-face { font-family: "Pluto Sans"; src: url("PlutoSansRegular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Pluto Sans"; src: url("PlutoSansMedium.woff2")  format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Pluto Sans"; src: url("PlutoSansBold.woff2")    format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Pluto Sans"; src: url("PlutoSansBlack.woff2")   format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Pluto Sans"; src: url("PlutoSansHeavy.woff2")   format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }

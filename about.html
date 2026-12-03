@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — CAT, Product Designer</title>
+<!-- Favicon: the green "sigh" line (favicon.svg; PNG fallback and iPhone home-screen icon) -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>/* browsers that can't show AVIF/WebP images: fall back to the original PNG, then JPG */
+  addEventListener('error', e => { const i = e.target, m = i.tagName === 'IMG' && (i.getAttribute('src') || '').match(/^(.*)\.(avif|webp|png)$/);
+    if (!m) return; if (m[2] !== 'png') { i.dataset.fb = 'png'; i.src = m[1] + '.png'; } else if (i.dataset.fb === 'png') { i.dataset.fb = 'jpg'; i.src = m[1] + '.jpg'; } }, true);</script>
+<link rel="stylesheet" href="fonts/pluto-sans.css">
+<link rel="stylesheet" href="css/project.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/nav-roll.css">
+<link rel="stylesheet" href="css/about.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<!--
+  About page (Figma 185:6590).
+  Order: intro, selected experience, work strip, testimonials, tools, footer.
+  The strip, testimonials and tools are copies of the ones on index.html (styles in css/about.css).
+  data-reveal = fades/slides in on scroll; style="--d:.1s" delays it.
+-->
+
+<!-- Sticky bar: drops in once the header has scrolled away -->
+<div class="topbar" aria-hidden="true">
+  <a class="brand" href="index.html" aria-label="CAT — home" tabindex="-1">
+    <img class="logo__cat" src="assets/cat.svg" alt=""><img class="logo__a" src="assets/cat-a.svg" alt=""><img class="logo__plus" src="assets/plus.svg" alt="">
+  </a>
+  <nav class="nav" aria-label="Primary (sticky)"><a href="index.html" tabindex="-1">HOME</a><a href="index.html#work" tabindex="-1">WORK</a><a href="about.html" aria-current="page" tabindex="-1">ABOUT</a></nav>
+</div>
+
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="CAT — home">
+      <img class="logo__cat" src="assets/cat.svg" alt=""><img class="logo__a" src="assets/cat-a.svg" alt=""><img class="logo__plus" src="assets/plus.svg" alt="">
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="index.html">HOME</a><a href="index.html#work">WORK</a><a href="about.html" aria-current="page">ABOUT</a></nav>
+  </header>
+</div>
+
+<main>
+
+  <!-- Intro -->
+  <section class="about-hero" aria-labelledby="about-title">
+    <div class="about-hero__text">
+      <p class="about-hero__eyebrow" data-reveal>About</p>
+      <h1 class="about-hero__title" id="about-title" data-reveal style="--d:.08s"><span>Hey, <em class="mark">I’m Cat.<img class="underline" src="assets/about/underline.svg" alt="" aria-hidden="true"></em></span> <span>I build products, embrace complexity and actually like Mondays.</span></h1>
+      <p class="about-hero__lede" data-reveal style="--d:.16s">Based in Portugal, I'm a hands-on Lead Product Designer with 0 → 1 experience. I thrive in fast-paced environments, whether working solo or alongside other designers.</p>
+      <div class="about-hero__buttons" data-reveal style="--d:.24s">
+        <!-- TODO: same links as the footer (js/footer.js): CV still to add -->
+        <a class="btn btn--primary" href="mailto:ola.catia.santos@gmail.com">Let’s talk →</a>
+        <a class="btn btn--dark" href="https://www.linkedin.com/in/pinxai/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn--outline" href="#">Download CV</a>
+      </div>
+    </div>
+    <div class="about-hero__photo" data-reveal style="--d:.2s">
+      <div class="about-hero__card"><img fetchpriority="high" src="assets/about/photo.webp" alt="Cátia in front of a graffiti wall"></div>
+    </div>
+    <span class="about-hero__smiley" data-reveal style="--d:.6s" aria-hidden="true"><img src="assets/about/smiley.svg" alt=""></span>
+  </section>
+
+  <!-- Selected experience -->
+  <section class="experience" aria-labelledby="experience-title">
+    <h2 class="experience__title" id="experience-title" data-reveal>Selected experience</h2>
+    <ul class="experience__list">
+      <li class="job" data-reveal>
+        <span class="job__years">2025 – Now</span>
+        <div class="job__info"><p class="job__head"><span class="job__company">Prismm Studio</span> Lead Product Designer</p><p class="job__desc">Leading design across multiple SaaS and AI-powered products, from concept to launch</p></div>
+      </li>
+      <li class="job" data-reveal>
+        <span class="job__years">2016 – 2025</span>
+        <div class="job__info"><p class="job__head"><span class="job__company">Mindera</span> Senior Product Designer</p><p class="job__desc">Designing digital products for international brands across retail, e-commerce and sports</p></div>
+      </li>
+      <li class="job" data-reveal>
+        <span class="job__years">2017 – 2025</span>
+        <div class="job__info"><p class="job__head"><span class="job__company">Waitrose &amp; Partners</span> Senior Product Designer (Contractor)</p><p class="job__desc">Building and evolving the mobile shopping experience for a leading UK grocery retailer</p></div>
+      </li>
+      <li class="job" data-reveal>
+        <span class="job__years">2013 – 2016</span>
+        <div class="job__info"><p class="job__head"><span class="job__company">Baboom</span> Lead Designer</p><p class="job__desc">Leading product design, branding and art direction for a music streaming platform built from scratch</p></div>
+      </li>
+    </ul>
+    <!-- LinkedIn -->
+    <a class="experience__more" href="https://www.linkedin.com/in/pinxai/" target="_blank" rel="noopener" data-reveal>View full experience on LinkedIn ↗</a>
+  </section>
+
+<!-- Image strip: more work, sliding sideways without stopping (pauses on hover).
+     Ten 320×240 tiles exported from Figma (assets/strip/work-01 … work-10); add or remove a tile to change it.
+     Hovering a tile shows a dark gradient with its client / year and what the work was (the figcaption). -->
+<div class="marquee strip" role="region" aria-label="More work">
+  <div class="marquee__track">
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-01.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">BABOOM / 2013–2026</span><span class="strip__what">Lead Designer · Music Platform</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-02.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">BLOGGLE / 2026</span><span class="strip__what">AI Agent Landing Page</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-03.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">PRISMM / 2026</span><span class="strip__what">Agency Website Design</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-04.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">BLOGGLE / 2026</span><span class="strip__what">App-wide Shopify Polaris Redesign</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-05.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">SOUR / 2025</span><span class="strip__what">Brand &amp; Creative Direction</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-06.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">MINDERA / 2022</span><span class="strip__what">Event Poster Design</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-07.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">SOUR / 2025</span><span class="strip__what">E-commerce Website Design</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-08.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">ACASO / 2011</span><span class="strip__what">Brand Identity</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-09.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">MINDERA / 2021</span><span class="strip__what">Developer-focused Brand Campaign</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-10.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">SKA / 2010</span><span class="strip__what">Shopping Centre Campaign</span></figcaption></figure>
+  </div>
+</div>
+
+<!-- Testimonials -->
+<section class="connections" aria-labelledby="connections-title">
+  <h2 class="connections__title" id="connections-title"><span>The <em class="mark">connections<img class="underline" src="assets/underline.svg" alt="" aria-hidden="true"></em></span> <span>made along the way</span></h2>
+  <!-- Testimonials: an endless row you move with the arrows below (no autoplay); it opens on the middle card -->
+  <div class="quotes" id="quotes" tabindex="-1">
+    <div class="quotes__track">
+      <figure class="quote">
+        <blockquote>“...always pushing forward the user experience, very meticulous with details and attention to users input. She is a funny and adorable person to work with and an excellent designer...”</blockquote>
+        <figcaption><span class="quote__name">Patrick Marques</span><span class="quote__role">Software Engineer · BABOOM</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“Thanks for all your hard work - you've done some fantastic work, and really appreciated the lively honest debates we've had...”</blockquote>
+        <figcaption><span class="quote__name">Adam Ellis</span><span class="quote__role">Product Manager · Waitrose</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“...your knowledge and passion has made such a contribution to our customers and the WR business.”</blockquote>
+        <figcaption><span class="quote__name">James Kay</span><span class="quote__role">Digital Product Lead · Waitrose</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“You should be immensely proud of all the work on the app, I don’t think there’s an area of the app that you didn’t touch! I think the standout piece was the homescreen evolution...”</blockquote>
+        <figcaption><span class="quote__name">Matt Art</span><span class="quote__role">Product Design Manager · Waitrose</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“...you made a huge impact, you are the best at what you do and you have been always fun, supportive and bringing positive energy.”</blockquote>
+        <figcaption><span class="quote__name">Joana Ataíde</span><span class="quote__role">QA Analyst · Mindera</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“...you are an amazing designer and team player. Your new work team will be very lucky to have you.”</blockquote>
+        <figcaption><span class="quote__name">Kate Fawbert-Lester</span><span class="quote__role">Delivery Lead · Waitrose</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“I recommend Cátia without hesitation and especially applaud her ability to deliver high-quality, creative work under very tight deadlines. She is committed, highly responsible, and a pleasure to work with. Highly recommended!”</blockquote>
+        <figcaption><span class="quote__name">Bárbara Campos</span><span class="quote__role">Freelance Client</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="quotes-nav">
+    <button class="quotes-nav__btn quotes-nav__btn--prev" type="button" aria-controls="quotes" aria-label="Previous testimonial"><svg viewBox="0 0 70 24" aria-hidden="true"><path d="M1 12h68M58 1.5 68.5 12 58 22.5" vector-effect="non-scaling-stroke"/></svg></button>
+    <button class="quotes-nav__btn" type="button" aria-controls="quotes" aria-label="Next testimonial"><svg viewBox="0 0 70 24" aria-hidden="true"><path d="M1 12h68M58 1.5 68.5 12 58 22.5" vector-effect="non-scaling-stroke"/></svg></button>
+  </div>
+</section>
+
+<!-- Tools (icon sizes in Figma px via --w / --h when not 24×24) -->
+<section class="tools" aria-labelledby="tools-title">
+  <h2 class="tools__title" id="tools-title">The tools behind the work</h2>
+  <div class="marquee tools__list">
+    <ul class="marquee__track">
+      <li class="tool"><img src="assets/tools/adobe-cc.svg" alt="">Adobe CC</li>
+      <li class="tool"><img src="assets/tools/figma.svg" alt="">Figma</li>
+      <li class="tool"><img src="assets/tools/claude.svg" alt="">Claude</li>
+      <li class="tool"><img src="assets/tools/linear.svg" alt="">Linear</li>
+      <li class="tool"><img src="assets/tools/contentsquare.svg" alt="" style="--w:36.154;--h:16">Contentsquare</li>
+      <li class="tool"><img src="assets/tools/loom.svg" alt="">Loom</li>
+      <li class="tool"><img src="assets/tools/jira.svg" alt="">Jira</li>
+      <li class="tool"><img src="assets/tools/miro.svg" alt="">Miro</li>
+      <li class="tool"><img src="assets/tools/google-analytics.svg" alt="">Google Analytics</li>
+      <li class="tool"><img src="assets/tools/slack.svg" alt="">Slack</li>
+      <li class="tool"><img src="assets/tools/mobbin.svg" alt="" style="--w:34.75;--h:16">Mobbin</li>
+      <li class="tool"><img src="assets/tools/usertesting.svg" alt="" style="--w:18.618;--h:24">Usertesting</li>
+      <li class="tool"><img src="assets/tools/v0.svg" alt="">V0 by vercel</li>
+      <li class="tool"><img src="assets/tools/lovable.svg" alt="" style="--w:19.712;--h:20">Lovable</li>
+      <li class="tool"><img src="assets/tools/chatgpt.svg" alt="" style="--w:23.682;--h:24">ChatGPT</li>
+      <li class="tool"><img src="assets/tools/notion.svg" alt="">Notion</li>
+      <li class="tool"><img src="assets/tools/posthog.svg" alt="">PostHog</li>
+      <li class="tool"><img src="assets/tools/microsoft-clarity.svg" alt="" style="--w:24;--h:21.073">Microsoft Clarity</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer: same short version as the landing page (text and links in js/footer.js) -->
+<footer class="site-footer site-footer--simple" data-more="off" data-top="off"></footer>
+
+<script src="js/footer.js"></script>
+<script src="js/project.js"></script>
+<script src="js/about.js"></script>
+<script src="js/nav-roll.js"></script>
+</body>
+</html>

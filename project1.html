@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blym — CAT, Product Designer</title>
+<!-- Pluto Sans, self-hosted in fonts/ -->
+<!-- Favicon: the green "sigh" line (favicon.svg; PNG fallback and iPhone home-screen icon) -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>/* browsers that can't show AVIF/WebP images: fall back to the original PNG, then JPG */
+  addEventListener('error', e => { const i = e.target, m = i.tagName === 'IMG' && (i.getAttribute('src') || '').match(/^(.*)\.(avif|webp|png)$/);
+    if (!m) return; if (m[2] !== 'png') { i.dataset.fb = 'png'; i.src = m[1] + '.png'; } else if (i.dataset.fb === 'png') { i.dataset.fb = 'jpg'; i.src = m[1] + '.jpg'; } }, true);</script>
+<link rel="stylesheet" href="fonts/pluto-sans.css">
+<link rel="stylesheet" href="css/project.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/nav-roll.css">
+<!-- Mark JS as available before the first paint, so the hero starts hidden and animates in -->
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<!--
+  PROJECT 1 · BLYM — case study page
+  ──────────────────────────────────
+  Every section below is marked with a ═══ banner. Edit the text in place.
+  Images live in projects/project1/case-study/, one folder per section:
+    hero/            hero.png
+    overview/        overview.jpg (video preview), play.svg (source of the play icon), overview.mp4
+    01-team/         panel-1.jpg … panel-4.jpg      (sideways gallery, 1884×1219)
+    02-research/     research.jpg
+    03-onboarding/   before.jpg, after.jpg          (before/after slider, 2400×1218)
+    04-complexity/   card-1-1 … card-2-5            (two moving rows: row-card, from Figma)
+    05-ads/          orbit-ad-1.png … orbit-ad-9.png (the orbit, from Figma)
+  To swap an image, replace the file and keep its name, or change the src below.
+  data-reveal = fades/slides in on scroll; style="--d:.1s" delays it.
+-->
+
+<!-- Sticky bar: drops in once the header has scrolled away (shared, no need to edit) -->
+<div class="topbar" aria-hidden="true">
+  <a class="brand" href="index.html" aria-label="CAT — home" tabindex="-1">
+    <img class="logo__cat" src="assets/cat.svg" alt=""><img class="logo__a" src="assets/cat-a.svg" alt=""><img class="logo__plus" src="assets/plus.svg" alt="">
+  </a>
+  <nav class="nav" aria-label="Primary (sticky)"><a href="index.html" tabindex="-1">HOME</a><a href="index.html#work" tabindex="-1">WORK</a><a href="about.html" tabindex="-1">ABOUT</a></nav>
+</div>
+
+<div class="wrap">
+
+  <!-- Header: logo + menu -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="CAT — home">
+      <img class="logo__cat" src="assets/cat.svg" alt=""><img class="logo__a" src="assets/cat-a.svg" alt=""><img class="logo__plus" src="assets/plus.svg" alt="">
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="index.html">HOME</a><a href="index.html#work">WORK</a><a href="about.html">ABOUT</a></nav>
+  </header>
+
+  <main>
+
+  <!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+  <section class="hero">
+    <p class="hero__client" data-reveal>Blym</p>
+    <h1 class="hero__title" data-reveal style="--d:.08s"><span>Making an AI tool easier to use</span></h1>
+    <ul class="tags" data-reveal style="--d:.16s">
+      <li>2025/26</li>
+      <li>SAAS</li>
+      <li>AI</li>
+    </ul>
+    <div class="hero__image" data-reveal style="--d:.24s">
+      <img fetchpriority="high" src="projects/project1/case-study/hero/hero.webp" alt="Blym's content editor with an SEO score panel and LLM responses">
+    </div>
+
+    <!-- Project facts -->
+    <dl class="facts" data-reveal>
+      <div><dt class="eyebrow">Role</dt><dd>Lead Product Designer<br>Sole designer</dd></div>
+      <div><dt class="eyebrow">Timeline</dt><dd>Jun 2025 – Apr 2026</dd></div>
+      <div><dt class="eyebrow">Scope</dt><dd>Product design, research, design system, ads</dd></div>
+      <div><dt class="eyebrow">Team</dt><dd>CEO, PM, 2 front-end and 2 back-end developers, 2 marketing contractors</dd></div>
+    </dl>
+  </section>
+
+  <!-- ═══════════════════════════ OVERVIEW ═══════════════════════════ -->
+  <section class="overview">
+    <!-- Overview video: the illustration is the preview, with the play icon (built in CSS from play.svg)
+         on top; clicking it swaps in the video at the same size. The video only downloads on click. -->
+    <div class="overview__image overview__video" data-reveal>
+      <button class="overview__play" type="button" aria-label="Play the Blym overview video (1 minute)">
+        <img decoding="async" loading="lazy" src="projects/project1/case-study/overview/overview.webp" alt="">
+        <span class="overview__icon" aria-hidden="true"><svg viewBox="0 0 129 129"><path d="M47.12 44.51c0-3.02 3.27-4.91 5.89-3.4l34.03 19.62c2.62 1.51 2.62 5.3 0 6.81L53.01 87.16c-2.62 1.51-5.89-.38-5.89-3.4V44.51Z"/></svg></span>
+      </button>
+      <video src="projects/project1/case-study/overview/overview.mp4" preload="none" controls playsinline hidden></video>
+    </div>
+    <div class="overview__text" data-reveal style="--d:.12s">
+      <p class="eyebrow">Overview</p>
+      <p class="body-text">Blym is an AI platform that helps businesses create SEO and GEO content that ranks on Google and gets cited by AI. (Watch the video for a quick overview.)</p>
+      <p class="body-text">I joined mid-project as the only designer. The challenge: make Blym clear for the team building it and for the users trying it.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ OUTCOMES ═══════════════════════════ -->
+  <section class="outcomes">
+    <div class="outcomes__head" data-reveal>
+      <h2 class="h2">Outcomes</h2>
+      <p class="outcomes__dates">July 2025 → April 2026</p>
+    </div>
+    <div class="stats">
+      <div class="stat" data-reveal>
+        <img class="squiggle squiggle--outcome" src="assets/squiggle-outcome.svg" alt="" aria-hidden="true">
+        <p class="stat__num">24% → 39%</p>
+        <p class="stat__desc">Activation — users finishing their first article</p>
+      </div>
+      <div class="stat" data-reveal style="--d:.1s">
+        <p class="stat__num">27% → 56%</p>
+        <p class="stat__desc">New users completing their brand context</p>
+      </div>
+      <div class="stat" data-reveal style="--d:.2s">
+        <p class="stat__num">2×</p>
+        <p class="stat__desc">Registered users starting a trial<br>(9% → 20%)</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="chapters">
+
+    <!-- ═══════════════════════════ 01 · THE TEAM'S SIGH ═══════════════════════════ -->
+    <section class="chapter">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">01 · The team’s sigh</p>
+          <h2><span>Bringing clarity</span> <span>to the team</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">When I joined, the Figma file lacked structure, slowing down handoffs.<br>I reorganised it and documented 80 components and 800+ variants, covering anatomy, properties, states, and spacing.</p>
+        </div>
+      </div>
+      <!-- Sideways gallery: add another <figure class="rail__item"> to add a panel.
+           The arrow buttons below it (.rail-nav) move it one panel at a time. -->
+      <div class="rail" id="team-rail" data-reveal>
+        <figure class="rail__item" style="margin:0"><img decoding="async" src="projects/project1/case-study/01-team/panel-1.webp" alt="Design system overview: typography, components, icons, colour palette"></figure>
+        <figure class="rail__item" style="margin:0"><img decoding="async" src="projects/project1/case-study/01-team/panel-2.webp" alt="Component documentation: states, buttons, anatomy and properties"></figure>
+        <figure class="rail__item" style="margin:0"><img decoding="async" src="projects/project1/case-study/01-team/panel-3.webp" alt="Figma files before and after: grey placeholder covers replaced by consistent Blym-branded covers for each area"></figure>
+        <figure class="rail__item" style="margin:0"><img decoding="async" src="projects/project1/case-study/01-team/panel-4.webp" alt="Figma pages before and after: scattered frames and sticky notes replaced by tidy, labelled screens with approval status"></figure>
+      </div>
+      <div class="rail-nav" data-reveal data-hint style="--d:.1s">   <!-- data-hint: the → nudges once to show there's more -->
+        <button class="rail-nav__btn rail-nav__btn--prev" type="button" aria-controls="team-rail" aria-label="Previous image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+        <button class="rail-nav__btn" type="button" aria-controls="team-rail" aria-label="Next image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ 02 · THE MERCHANT'S SIGH ═══════════════════════════ -->
+    <section class="chapter">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">02 · The merchant’s sigh</p>
+          <h2><span>Rethinking workflows</span> <span>through user research</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">I built an interactive prototype and co-led moderated usability sessions to uncover where merchants struggled with content creation. The findings helped us challenge assumptions and rethink the experience around real user needs.</p>
+        </div>
+      </div>
+      <div class="chapter__figure" data-reveal>
+        <img decoding="async" loading="lazy" src="projects/project1/case-study/02-research/research.webp" alt="Usability test plan: tasks, key behaviours, difficulties and research questions">
+      </div>
+      <div class="stats">
+        <div class="stat" data-reveal>
+          <img class="squiggle squiggle--stat" src="assets/squiggle-stat.svg" alt="" aria-hidden="true">
+          <p class="stat__num">86%</p>
+          <p class="stat__desc">of participants needed clearer guidance to navigate certain workflows confidently</p>
+        </div>
+        <div class="stat" data-reveal style="--d:.1s">
+          <img class="squiggle squiggle--stat" src="assets/squiggle-stat.svg" alt="" aria-hidden="true">
+          <p class="stat__num">63%</p>
+          <p class="stat__desc">of participants recognized the value of brand context in achieving better AI results</p>
+        </div>
+        <div class="stat" data-reveal style="--d:.2s">
+          <img class="squiggle squiggle--stat" src="assets/squiggle-stat.svg" alt="" aria-hidden="true">
+          <p class="stat__num">41%</p>
+          <p class="stat__desc">of participants considered integrations a key factor in adopting the product</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ 03 · THE ONBOARDING CHALLENGE ═══════════════════════════ -->
+    <section class="chapter chapter--wide-gap chapter--onboarding">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">03 · The onboarding challenge</p>
+          <h2><span>Let users explore before</span> <span>setting up</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">Brand setup was essential for better AI content but requiring it during onboarding created friction. I redesigned the flow to let users explore first and complete setup when ready.</p>
+        </div>
+      </div>
+      <!-- Before / after slider: drag the handle (or use the arrow keys) -->
+      <div class="compare" data-reveal tabindex="0" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <img decoding="async" loading="lazy" class="compare__after" src="projects/project1/case-study/03-onboarding/after.webp" alt="After: users land on the Content page and can explore first, with an optional brand-context tour and a sample article to help without interrupting">
+        <img decoding="async" loading="lazy" class="compare__before" src="projects/project1/case-study/03-onboarding/before.webp" alt="Before: a mandatory five-step brand setup asking for website links upfront, with no option to skip">
+        <span class="compare__label compare__label--before">Before</span>
+        <span class="compare__label compare__label--after">After</span>
+        <span class="compare__line"><span class="compare__handle"><img src="assets/chevron-left.svg" alt=""><img src="assets/chevron-right.svg" alt=""></span></span>
+      </div>
+      <div class="chapter__note" data-reveal>
+        <h3>We didn't remove onboarding. We gave users control over when to complete it.</h3>
+        <p class="body-text">Once it became their choice, brand context completion went from <strong>27% to 56%</strong>.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ 04 · COMPLEX FLOWS ═══════════════════════════ -->
+    <section class="chapter chapter--wide-gap chapter--complexity">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">04 · Complex flows</p>
+          <h2><span>Designing for</span> <span>complexity</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">From subscription rules and user roles to AI content creation, SEO audits, and setup flows, I focused on making complex processes easier to navigate.</p>
+        </div>
+      </div>
+      <!-- Two rows of cards that drift left without stopping (like the Framer site). Each card is a grey
+           panel with a screenshot placed as in Figma: --x/--y/--w/--h are Figma px (scaled in CSS).
+           js/project.js copies the cards so the rows never run out, and starts them where Figma has them. -->
+      <div class="ticker" data-reveal>
+        <div class="ticker__row">
+          <div class="ticker__track">
+            <figure class="ticker__card ticker__card--wide"><div class="ticker__shot" style="--x:121.31; --y:30.52; --w:358.385; --h:349.874;"><img decoding="async" src="projects/project1/case-study/04-complexity/card-1-1.webp" alt="Plan picker: choose a plan to start a 7-day free trial"></div></figure>
+            <figure class="ticker__card ticker__card--narrow"><div class="ticker__shot ticker__shot--white" style="--x:78.34; --y:60; --w:421; --h:289;"><img decoding="async" src="projects/project1/case-study/04-complexity/card-1-2.webp" alt="Buy credits modal with a credit slider" style="--iw:365; --ih:256;"></div></figure>
+            <figure class="ticker__card ticker__card--wide"><div class="ticker__shot" style="--x:37.8; --y:55.16; --w:525.392; --h:298.672;"><img decoding="async" src="projects/project1/case-study/04-complexity/card-1-3.webp" alt="Choosing a content type, with a tooltip explaining the VS page" style="--il:-7.75%; --it:0%; --iwp:115.5%; --ihp:131.52%;"></div></figure>
+            <figure class="ticker__card ticker__card--wide"><div class="ticker__shot" style="--x:74.73; --y:40.68; --w:451.531; --h:399.091;"><img decoding="async" src="projects/project1/case-study/04-complexity/card-1-4.webp" alt="SEO audit dashboard with ranking distribution and strategic analysis" style="--il:-49.89%; --it:-1.94%; --iwp:169.13%; --ihp:166.37%;"></div></figure>
+            <figure class="ticker__card ticker__card--narrow ticker__card--dark"><div class="ticker__tilt"><img decoding="async" src="projects/project1/case-study/04-complexity/card-1-5.webp" alt="User flow map of the subscription and payment screens"></div></figure>
+          </div>
+        </div>
+        <div class="ticker__row">
+          <div class="ticker__track">
+            <figure class="ticker__card ticker__card--wide"><div class="ticker__shot" style="--x:119.86; --y:31.69; --w:361.281; --h:345.626; --r:18.184; --sy:6.819; --sb:3.41;"><img decoding="async" src="projects/project1/case-study/04-complexity/card-2-1.webp" alt="Translate blog posts modal with a language picker"></div></figure>
+            <figure class="ticker__card ticker__card--narrow"><div class="ticker__shot" style="--x:40.59; --y:46.98; --w:342.507; --h:539.449; --r:0;"><img decoding="async" src="projects/project1/case-study/04-complexity/card-2-2.webp" alt="Refine content panel: AI suggests a friendlier tone with tracked changes"></div></figure>
+            <figure class="ticker__card ticker__card--wide"><div class="ticker__shot" style="--x:150.24; --y:25.66; --w:300.516; --h:357.679;"><img decoding="async" src="projects/project1/case-study/04-complexity/card-2-3.webp" alt="Blym ad: Quality ecommerce content. Finally, effortless." style="--il:0%; --it:0%; --iwp:100%; --ihp:105.02%;"></div></figure>
+            <figure class="ticker__card ticker__card--wide"><div class="ticker__shot" style="--x:172.59; --y:31.39; --w:288.512; --h:346.215;"><img decoding="async" src="projects/project1/case-study/04-complexity/card-2-4.webp" alt="SEO audit setup, step 5 of 5: choosing how many pages to publish per month"></div></figure>
+            <figure class="ticker__card ticker__card--narrow"><div class="ticker__shot" style="--x:95.63; --y:55.26; --w:418.75; --h:487.844;"><img decoding="async" src="projects/project1/case-study/04-complexity/card-2-5.webp" alt="Delete template confirmation listing the products that will be deleted"></div></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ 05 · BEYOND THE PRODUCT ═══════════════════════════ -->
+    <section class="chapter chapter--wide-gap chapter--ads">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">05 · Beyond the product</p>
+          <h2><span>Designing beyond the</span> <span>interface</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">Beyond product design, I also created LinkedIn and Meta ad campaigns, bringing Blym's visual identity and messaging to different marketing touchpoints.</p>
+        </div>
+      </div>
+      <!-- Orbit (after horizonx.so/tools/orbit-cards): the ads turn slowly around a centre below the frame,
+           so only the top of the circle shows and the cards fade out towards the bottom. Drag to turn it,
+           hover to pause, arrow keys to step. Add or remove a <figure> to change the cards; they spread evenly.
+           The motion lives in js/project.js; sizes in css/project.css (.orbit). -->
+      <div class="orbit" data-reveal tabindex="0" role="group" aria-roledescription="carousel" aria-label="Blym ad campaigns. Drag or use the arrow keys to turn.">
+        <div class="orbit__stage">
+          <figure class="orbit__card"><img decoding="async" src="projects/project1/case-study/05-ads/orbit-ad-1.webp" alt="Ad: Rank on Google. Get cited in ChatGPT. With one tool." draggable="false"></figure>
+          <figure class="orbit__card"><img decoding="async" src="projects/project1/case-study/05-ads/orbit-ad-2.webp" alt="Ad: Fire your SEO agency. Keep the results." draggable="false"></figure>
+          <figure class="orbit__card"><img decoding="async" src="projects/project1/case-study/05-ads/orbit-ad-3.webp" alt="Ad: Become an SEO writer in 2 minutes" draggable="false"></figure>
+          <figure class="orbit__card"><img decoding="async" src="projects/project1/case-study/05-ads/orbit-ad-4.webp" alt="Ad: No-effort SEO ranking for Google + LLMs" draggable="false"></figure>
+          <figure class="orbit__card"><img decoding="async" src="projects/project1/case-study/05-ads/orbit-ad-5.webp" alt="Ad: Beat Google + ChatGPT search without being an SEO expert" draggable="false"></figure>
+          <figure class="orbit__card"><img decoding="async" src="projects/project1/case-study/05-ads/orbit-ad-6.webp" alt="Billboard ad: AI for SEO is moving fast. Don’t get left behind." draggable="false"></figure>
+          <figure class="orbit__card"><img decoding="async" src="projects/project1/case-study/05-ads/orbit-ad-7.webp" alt="Metro poster ad: Prepare for the future of SEO. 2026 is closer than you think." draggable="false"></figure>
+          <figure class="orbit__card"><img decoding="async" src="projects/project1/case-study/05-ads/orbit-ad-8.webp" alt="Ad: SEO writer of the month — Blym, SEO agent" draggable="false"></figure>
+          <figure class="orbit__card"><img decoding="async" src="projects/project1/case-study/05-ads/orbit-ad-9.webp" alt="Ad: Write SEO content that sounds exactly like your brand" draggable="false"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ WHAT THIS PROJECT TAUGHT ME ═══════════════════════════ -->
+    <section class="learnings" data-reveal>
+      <h2 class="h2">What this project taught me</h2>
+      <div class="learnings__grid">
+        <div class="lesson" data-reveal style="--d:.1s">
+          <img class="squiggle squiggle--number" src="assets/squiggle-number.svg" alt="" aria-hidden="true">
+          <p class="lesson__num">01</p>
+          <p class="lesson__text"><strong>Let people try before you ask.</strong>For these users, experiencing the product was essential before committing more time or money. As an early-stage product, we had to prove our value before asking for their trust.</p>
+        </div>
+        <div class="lesson" data-reveal style="--d:.2s">
+          <img class="squiggle squiggle--number" src="assets/squiggle-number.svg" alt="" aria-hidden="true">
+          <p class="lesson__num">02</p>
+          <p class="lesson__text"><strong>A design file is a product too.</strong>Having everything in Figma means little if the team can't find or understand it. Clear structure and documentation make a real difference in how fast a product can move.</p>
+        </div>
+        <div class="lesson" data-reveal style="--d:.1s">
+          <img class="squiggle squiggle--number" src="assets/squiggle-number.svg" alt="" aria-hidden="true">
+          <p class="lesson__num">03</p>
+          <p class="lesson__text"><strong>Move fast, learn faster.</strong>Working in a fast-paced environment meant making trade-offs and adapting quickly. But it also gave us the freedom to test ideas, challenge assumptions, and improve based on real user behaviour.</p>
+        </div>
+        <div class="lesson" data-reveal style="--d:.2s">
+          <img class="squiggle squiggle--number" src="assets/squiggle-number.svg" alt="" aria-hidden="true">
+          <p class="lesson__num">04</p>
+          <p class="lesson__text"><strong>Complexity belongs behind the scenes.</strong>Different user roles, subscription states, and AI workflows brought layers of complexity. The challenge was making those systems feel simple and intuitive without exposing all the logic behind them.</p>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /chapters -->
+
+  </main>
+</div>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════
+     Shared by every project page: edit its text and links in js/footer.js.
+     "More selected work" comes from projects/case-studies.js, skipping this page. -->
+<footer class="site-footer" data-current="project1.html"></footer>
+
+<script src="projects/case-studies.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/project.js"></script>
+<script src="js/nav-roll.js"></script>
+<script>
+  // Overview video: swap the preview image for the video and start it
+  document.querySelectorAll('.overview__video').forEach(box => {
+    const play = box.querySelector('.overview__play');
+    const video = box.querySelector('video');
+    play.addEventListener('click', () => {
+      play.hidden = true;
+      video.hidden = false;
+      video.play();
+      video.focus();
+    });
+  });
+</script>
+</body>
+</html>

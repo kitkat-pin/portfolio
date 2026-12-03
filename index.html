@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAT — Product Designer</title>
+
+<!-- Pluto Sans, self-hosted in fonts/ -->
+<!-- Favicon: the green "sigh" line (favicon.svg; PNG fallback and iPhone home-screen icon) -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>/* browsers that can't show AVIF/WebP images: fall back to the original PNG, then JPG */
+  addEventListener('error', e => { const i = e.target, m = i.tagName === 'IMG' && (i.getAttribute('src') || '').match(/^(.*)\.(avif|webp|png)$/);
+    if (!m) return; if (m[2] !== 'png') { i.dataset.fb = 'png'; i.src = m[1] + '.png'; } else if (i.dataset.fb === 'png') { i.dataset.fb = 'jpg'; i.src = m[1] + '.jpg'; } }, true);</script>
+<link rel="stylesheet" href="fonts/pluto-sans.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/nav-roll.css">
+
+<style>
+
+  /* ---------- Scale system ----------
+     1 Figma px = 1u. The 1440×956 artboard scales to fit BOTH the viewport width and height
+     (so the whole header is always above the fold), capped at 1.25×. When height is the limit,
+     edge cards stay pinned to the screen edges and the centre stays centred, so the layout
+     just spreads out horizontally. */
+  :root {
+    --u: min(calc(100vw / 1440), calc(100vh / 956), calc(1200px / 1440));   /* stops growing at a 1200px-wide window */
+    /* Left/right edge of the 1200px project column (120px on the 1440 canvas). The logo, tagline
+       and menu are placed from this edge, so on wide screens they stay lined up with the projects. */
+    --col: calc((100vw - min(100vw * 1200 / 1440, 1000px)) / 2);   /* column: 1200 Figma px at the 1200px-window scale */
+    --ink: #292929;
+    --ink-2: #171717;
+    --muted: #8a8989;
+    --lime: #c9fa75;
+    --btn: #353535;
+    --font: "Pluto Sans", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  /* Text selection: lime highlight with dark text, readable on light and dark backgrounds */
+  ::selection { background: #c9fa75; color: #171717; }
+  /* Page change: a soft cross-fade between pages (browsers without cross-document view transitions,
+     e.g. Firefox today, just change page as before) */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: page-out .3s ease both; }
+  ::view-transition-new(root) { animation: page-in .45s ease both; }
+  @keyframes page-out { to { opacity: 0; } }
+  @keyframes page-in { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  }
+
+  /* ---------- Header ---------- */
+  .header {
+    position: relative;
+    height: calc(956 * var(--u));
+    overflow-x: clip;               /* cards bleed off the sides */
+  }
+  .header__bg {
+    position: absolute; left: 0; right: 0; top: 0;
+    height: calc(1073 * var(--u));
+    background: linear-gradient(180deg, #f1f2f5 calc(882.5 * var(--u)), #fff calc(1013.52 * var(--u)));
+    z-index: 0;
+  }
+
+  /* Logo */
+  .logo { position: absolute; inset: 0 auto auto 0; z-index: 5; }
+  .logo__cat  { position: absolute; left: calc(var(--col) + 14.52 * var(--u)); top: calc(95.29 * var(--u)); width: calc(75.377 * var(--u)); height: calc(21.007 * var(--u)); }
+  .logo__a    { position: absolute; left: calc(var(--col) + 42.83 * var(--u)); top: calc(95.59 * var(--u)); width: calc(22.027 * var(--u)); height: calc(20.407 * var(--u)); transform: rotate(180deg); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .logo__plus { position: absolute; left: calc(var(--col) + 90 * var(--u)); top: calc(85 * var(--u)); width: calc(11 * var(--u)); height: calc(11 * var(--u)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .logo:hover .logo__a { transform: rotate(0deg); }
+  .logo:hover .logo__plus { transform: rotate(90deg); }
+  .logo__cat, .logo__a, .logo__plus { display: block; }
+  .tagline {
+    position: absolute; left: calc(var(--col) + 15 * var(--u)); top: calc(129 * var(--u)); width: calc(108.711 * var(--u));
+    margin: 0; font-weight: 500; font-size: calc(8.526 * var(--u)); line-height: calc(12.5 * var(--u));
+    color: var(--muted); text-transform: uppercase; z-index: 5;
+  }
+
+  /* Nav */
+  .nav { position: absolute; right: calc(var(--col) - 4 * var(--u)); top: calc(73 * var(--u)); display: flex; gap: calc(30 * var(--u)); z-index: 5; }
+  .nav a {
+    position: relative; font-weight: 700; font-size: calc(14 * var(--u)); line-height: calc(52 * var(--u));
+    letter-spacing: calc(4.2 * var(--u)); color: var(--ink); white-space: nowrap;
+  }
+  .nav a::after {
+    content: ""; position: absolute; left: 0; right: calc(4.2 * var(--u)); bottom: calc(16 * var(--u));
+    height: calc(2 * var(--u)); background: var(--lime); transform: scaleX(0); transform-origin: left;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .nav a:hover::after { transform: scaleX(1); }
+
+  /* ---------- Sticky top bar ----------
+     Hidden above the screen until the header's logo and menu scroll out of view, then it drops
+     down (white, full width, soft shadow) with the logo and menu at the same x positions they had
+     in the header. Scrolling back up to the top lifts it away again. */
+  .topbar {
+    position: fixed; left: 0; right: 0; top: 0; z-index: 100;
+    height: 72px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 calc(var(--col) - 4 * var(--u)) 0 calc(var(--col) + 14.52 * var(--u));
+    background: #fff; box-shadow: 0 6px 24px rgba(23,23,23,.08), 0 1px 0 rgba(23,23,23,.04);
+    transform: translateY(-110%);
+    transition: transform .4s cubic-bezier(.4,0,.2,1);
+    pointer-events: none;
+  }
+  .topbar > * {
+    opacity: 0; transform: translateY(-14px);
+    transition: opacity .25s ease, transform .4s cubic-bezier(.4,0,.2,1);
+  }
+  .is-stuck .topbar { transform: none; pointer-events: auto; transition: transform .6s cubic-bezier(.16,1,.3,1); }
+  .is-stuck .topbar > * {
+    opacity: 1; transform: none;
+    transition: opacity .5s ease .15s, transform .7s cubic-bezier(.16,1,.3,1) .12s;
+  }
+  .is-stuck .topbar > .nav { transition-delay: .22s, .2s; }
+
+  /* logo rebuilt in a box: same pieces and offsets as the header logo */
+  .brand { position: relative; display: block; width: calc(86.48 * var(--u)); height: calc(31.3 * var(--u)); }
+  .brand img { position: absolute; display: block; }
+  .brand .logo__cat  { left: 0;                       top: calc(10.29 * var(--u)); }
+  .brand .logo__a    { left: calc(28.31 * var(--u));  top: calc(10.59 * var(--u)); }
+  .brand .logo__plus { left: calc(75.48 * var(--u));  top: 0; }
+  .brand:hover .logo__a { transform: rotate(0deg); }
+  .brand:hover .logo__plus { transform: rotate(90deg); }
+  .topbar .nav { position: static; }
+
+  /* Hero copy (centre-anchored, offsets from the 720 centre line) */
+  .hero { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .hero > * { pointer-events: auto; }
+  /* Highlighter stroke sits behind "user's sigh" — anchored to the words so it tracks the font */
+  .mark { position: relative; font-style: normal; display: inline-block; isolation: isolate; }
+  .underline {
+    position: absolute; z-index: -1; left: 11.8%; top: 0.45em;       /* 27px / 41px at the 60px design size */
+    width: 94.6%; height: 0.683em; display: block; pointer-events: none;
+    clip-path: inset(0 100% 0 0); animation: draw 1.1s .6s cubic-bezier(.65,0,.35,1) forwards;
+  }
+  @keyframes draw { to { clip-path: inset(0 0 0 0); } }
+  @media (prefers-reduced-motion: reduce) { .underline { animation: none; clip-path: none; } }
+  /* Page-load entrance (after hyrup.de): the grey gradient fades in; then the title (then button and subtitle)
+     rises into view from behind a hidden edge (the h1 clips it, a little loose so descenders and the line aren't cut),
+     with Hyrup's very fast-then-gliding ease; the green line draws once it is in. */
+  .header__bg { animation: hero-bg 1.6s ease both; }
+  @keyframes hero-bg { from { opacity: 0; } }   /* the gradient simply fades in */
+  .headline { clip-path: inset(-0.3em -0.5em -0.3em -0.5em); }
+  .headline__in { animation: hero-title .5s cubic-bezier(0,1,1,.99) 1.5s both; }
+  @keyframes hero-title { from { transform: translateY(calc(100% + 0.3em)); } }
+  .headline .underline { animation-delay: 2s; }
+  /* The button and the subtitle follow the title the same way, with Hyrup's timings: the button 0.15s after the
+     title, the subtitle 0.3s after it with a softer ease. They have no clipping box of their own, so the visible area
+     moves with them (clip-path) to keep the edge they rise from in place; at the end nothing is clipped. */
+  .cta  { animation: hero-rise .5s cubic-bezier(0,1,1,.99) 1.65s backwards; }
+  .lede { animation: hero-rise .5s cubic-bezier(.12,.23,.5,1) 1.8s backwards; }
+  @keyframes hero-rise {
+    from { translate: 0 calc(100% + .3em); clip-path: inset(-1em -1em calc(100% + 1.3em) -1em); }
+    to   { translate: 0 0;                  clip-path: inset(-1em -1em -1em -1em); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .header__bg, .headline__in, .cta, .lede { animation: none; }
+  }
+  .headline {
+    position: absolute; left: calc(50% - 6.5 * var(--u)); top: calc(424 * var(--u)); transform: translateX(-50%);
+    margin: 0; font-weight: 900; font-size: calc(60.006 * var(--u)); line-height: calc(60.006 * var(--u));
+    letter-spacing: calc(-1.2001 * var(--u)); color: var(--ink); text-align: center; white-space: nowrap;
+  }
+  .headline__in, .headline__in > span { display: block; }
+  .lede {
+    position: absolute; left: calc(50% - 4.5 * var(--u)); top: calc(585 * var(--u)); transform: translateX(-50%);
+    width: calc(745 * var(--u)); margin: 0; font-weight: 400; font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u));
+    color: var(--ink-2); text-align: center;
+  }
+  .cta {
+    position: absolute; left: 50%; top: calc(737 * var(--u)); transform: translateX(-50%);
+    display: flex; align-items: center; gap: calc(8 * var(--u));
+    padding: calc(14 * var(--u)) calc(16 * var(--u)); border-radius: 100px; background: var(--btn);
+    color: #fff; font-weight: 500; font-size: calc(14 * var(--u)); line-height: calc(14 * var(--u));
+    letter-spacing: calc(0.21 * var(--u)); white-space: nowrap;
+    transition: background .25s ease, box-shadow .25s ease;
+  }
+  .cta:hover { background: #1f1f1f; box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(23,23,23,.18); }
+
+  /* Hover, same family as the top menu: the (downward) arrow drops out and a copy drops in from above */
+  .cta__icon {
+    position: relative; overflow: hidden; display: block;
+    width: calc(12.728 * var(--u)); height: calc(12.728 * var(--u));
+  }
+  .cta__icon img {
+    position: absolute; left: 50%; top: 50%; margin: calc(-4.5 * var(--u)) 0 0 calc(-4.5 * var(--u));
+    width: calc(9 * var(--u)); height: calc(9 * var(--u));
+    transform: translateY(var(--y, 0)) rotate(135deg);
+  }
+  .cta__icon img + img { --y: -100%; --y: calc(-12.728 * var(--u)); }   /* the copy waits above */
+  .cta__icon img { transition: transform .5s cubic-bezier(.65,0,.35,1); }
+  .cta:hover .cta__icon img, .cta:focus-visible .cta__icon img { --y: calc(12.728 * var(--u)); }
+  .cta:hover .cta__icon img + img, .cta:focus-visible .cta__icon img + img { --y: 0px; }
+  @media (prefers-reduced-motion: reduce) {
+    .cta__icon img { transition: none; }
+  }
+
+  /* ---------- Floating project cards ---------- */
+  .float { position: absolute; width: calc(320 * var(--u)); height: calc(240 * var(--u)); z-index: 2; will-change: transform; perspective: 900px; }
+  .float--front { z-index: 4; }   /* Figma: last card sits above the copy */
+
+  .card {
+    position: absolute; inset: 0; display: block; overflow: clip; border-radius: calc(8 * var(--u));
+    /* Entrance (fuser.studio style): each card grows from nothing to full size, far cards first */
+    animation: cardIn .9s cubic-bezier(.22,1,.36,1) both;
+  }
+  .layer { position: absolute; display: block; max-width: none; object-fit: cover; pointer-events: none; user-select: none; }
+
+  .slide { position: absolute; inset: 0; overflow: hidden; }
+  .slide > img.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  @keyframes cardIn {
+    from { transform: scale(0); }
+    to   { transform: none; }
+  }
+
+  /* Card positions — left-edge cards anchor left, right-edge cards anchor right */
+  .f-ui        { left:  calc(50% - 243 * var(--u)); top: calc(-79 * var(--u)); }     /* x 477 */
+  .f-community { left:  calc(-152 * var(--u));     top: calc(184 * var(--u)); }
+  .f-phone     { left:  calc(-32 * var(--u));      top: calc(611 * var(--u)); }
+  .f-noangel   { right: calc(-39 * var(--u));      top: calc(232 * var(--u)); }     /* x 1159 */
+  .f-care      { right: calc(-146 * var(--u));     top: calc(716 * var(--u)); }     /* x 1266 */
+
+  /* Next section placeholder so the gradient fade reads correctly */
+  /* ---------- Projects ----------
+     Figma: 1200px column starting 137px below the header, 182px between projects.
+     Scales with the viewport width only (1 Figma px = 1p), capped at 1.25×. */
+  .projects {
+    --p: min(calc(100vw / 1440), calc(1200px / 1440));   /* stops growing at a 1200px-wide window (column max 1000px) */
+    position: relative; z-index: 1;
+    width: calc(1200 * var(--p)); margin: 0 auto;
+    padding: calc(137 * var(--p)) 0 calc(182 * var(--p));
+    display: flex; flex-direction: column; gap: calc(182 * var(--p));
+  }
+  /* The whole item is one link: image, text and button react together and all of it is clickable */
+  .project__link { display: flex; align-items: center; gap: calc(80 * var(--p)); color: inherit; text-decoration: none; border-radius: calc(16 * var(--p)); }
+  .project__link:focus-visible { outline: 2px solid var(--ink); outline-offset: calc(12 * var(--p)); }
+
+  .project__thumb {
+    position: relative; display: block; flex-shrink: 0;
+    width: calc(660 * var(--p)); height: calc(350 * var(--p));
+    border-radius: calc(16 * var(--p)); overflow: clip;
+    background: #e9e9ee;
+  }
+  .project__thumb img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  /* Hover (from the Framer version): the whole image frame grows ~6%, and the round arrow button
+     in its bottom-left corner turns solid white while the arrow turns from ↗ to → and grows.
+     `scale` is separate from `transform`, so it doesn't fight the scroll-in animation. */
+  .project__link:hover .project__thumb,
+  .project__link:focus-visible .project__thumb { scale: 1.06; }
+  .project__go {
+    position: absolute; left: calc(24 * var(--p)); bottom: calc(24 * var(--p)); z-index: 1;
+    width: calc(56 * var(--p)); height: calc(56 * var(--p)); border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,.2); color: #171717;
+    transition: background-color .6s cubic-bezier(.22,1,.36,1);
+  }
+  .project__go svg {
+    width: calc(16 * var(--p)); height: calc(16 * var(--p)); display: block;
+    transition: transform .6s cubic-bezier(.22,1,.36,1);
+  }
+  .project__link:hover .project__go, .project__link:focus-visible .project__go { background: #fff; }
+  .project__link:hover .project__go svg, .project__link:focus-visible .project__go svg { transform: rotate(45deg) scale(1.44); }
+  .project__go svg path { vector-effect: non-scaling-stroke; }
+  .project__link:hover .project__name, .project__link:focus-visible .project__name { color: #000; }
+
+  .project__info { width: calc(460 * var(--p)); display: flex; flex-direction: column; align-items: flex-start; gap: calc(12 * var(--p)); }
+  .project__text { display: flex; flex-direction: column; gap: calc(28 * var(--p)); width: 100%; }
+  .project__title { display: flex; flex-direction: column; gap: calc(8 * var(--p)); margin: 0; font-weight: 500; }
+  .project__client {
+    font-size: calc(16 * var(--p)); line-height: calc(22.895 * var(--p)); letter-spacing: calc(1.12 * var(--p));
+    color: #939393;
+  }
+  .project__name {
+    white-space: pre-line;   /* \n in a title (projects.js) is a line break */
+    font-size: calc(28 * var(--p)); line-height: calc(36 * var(--p)); letter-spacing: -0.02em;
+    font-weight: 700; color: var(--ink);
+  }
+  .project__meta { display: flex; flex-direction: column; gap: calc(11 * var(--p)); }
+  .project__tags { display: flex; gap: calc(8 * var(--p)); margin: 0; padding: 0; list-style: none; }
+  .project__tags li {
+    background: #eaeaea; color: #808080; border-radius: 100px;
+    transition: background-color .35s ease, color .35s ease;
+    padding: calc(4 * var(--p)) calc(9 * var(--p));
+    font-size: calc(13 * var(--p)); line-height: calc(14 * var(--p)); letter-spacing: calc(0.195 * var(--p)); font-weight: 500;
+    white-space: nowrap;
+  }
+  .project__desc {
+    margin: 0; color: #4a4949; font-weight: 400;
+    font-size: calc(16 * var(--p)); line-height: calc(29 * var(--p));   /* 16px at 1440+, scales down with the rest */
+  }
+  .project__cta {
+    display: inline-flex; align-items: center;
+    padding: calc(10 * var(--p) - 1px) calc(14 * var(--p) - 1px);   /* Figma draws the border inside the 34px */
+    border: 1px solid #363636; border-radius: 100px; background: #fff; color: #363636;
+    font-size: calc(12 * var(--p)); line-height: calc(14 * var(--p)); letter-spacing: calc(0.18 * var(--p)); font-weight: 500;
+  }
+
+  /* Hover (or keyboard focus) anywhere on the item */
+  .project__link:hover .project__cta,
+  .project__link:focus-visible .project__cta { background: #363636; color: #fff; }
+  .project__link:hover .project__desc,
+  .project__link:focus-visible .project__desc { color: #171717; }
+  .project__link:hover .project__tags li,
+  .project__link:focus-visible .project__tags li { background: #c9fa75; color: #494949; }
+
+  /* Scroll-in (desktop and mobile): each element fades in while sliding up slightly, the image
+     first, then the text lines one after another. JS adds .is-in when a project scrolls into view (once). */
+  .js .project__thumb, .js .project [data-in] {
+    opacity: 0; transform: translateY(16px);
+    transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1);
+    transition-delay: var(--d, 0s);
+  }
+  .js .project.is-in .project__thumb, .js .project.is-in [data-in] { opacity: 1; transform: none; }
+  /* The description and button also scroll in, so their hover colour fades have to be listed here
+     too (otherwise the scroll-in transition above replaces them and the colour changes instantly). */
+  .js .project .project__desc[data-in], .js .project .project__cta[data-in], .js .project .project__name[data-in] {
+    transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1),
+                color .35s ease, background-color .35s ease;
+    transition-delay: var(--d, 0s), var(--d, 0s), 0s, 0s;
+  }
+  .js .project .project__thumb {
+    transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1),
+                scale .6s cubic-bezier(.22,1,.36,1);
+    transition-delay: var(--d, 0s), var(--d, 0s), 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .project__thumb, .js .project [data-in], .js .project__thumb img { opacity: 1; transform: none; transition: none; }
+    .js .project .project__desc[data-in], .js .project .project__cta[data-in], .js .project .project__name[data-in] { transition: color .35s ease, background-color .35s ease; }
+    .js .project .project__thumb { transition: none; }
+    .project__go, .project__go svg { transition: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card { animation: none; opacity: 1; }
+  }
+
+  /* ---------- Mobile (up to 767px) ----------
+     Its own layout on a 390px-wide canvas: 1u = 1/390 of the screen width. The header fills the
+     screen; two cards peek in at the top, three along the bottom, and the copy sits in between. */
+  @media (max-width: 767px) {
+    :root { --u: calc(100vw / 390); }
+
+    .header { height: max(100vh, calc(720 * var(--u))); height: max(100svh, calc(720 * var(--u))); }
+    .header__bg { height: 100%; background: linear-gradient(180deg, #f1f2f5 80%, #fff 100%); }
+
+    .logo__cat  { left: calc(24 * var(--u));    top: calc(40 * var(--u)); }
+    .logo__a    { left: calc(52.31 * var(--u)); top: calc(40.3 * var(--u)); }
+    .logo__plus { left: calc(99.48 * var(--u)); top: calc(29.71 * var(--u)); }
+    .tagline    { left: calc(24.48 * var(--u)); top: calc(73.71 * var(--u)); }
+
+    .nav { right: calc(20 * var(--u)); top: calc(24 * var(--u)); gap: calc(20 * var(--u)); }
+    .nav a { font-size: calc(12 * var(--u)); letter-spacing: calc(3 * var(--u)); line-height: calc(44 * var(--u)); }
+    .nav a::after { bottom: calc(12 * var(--u)); right: calc(3 * var(--u)); }
+    .topbar { height: 60px; padding: 0 calc(20 * var(--u)) 0 calc(24 * var(--u)); }
+
+    /* Copy flows in a centred column between the top and bottom cards */
+    .hero {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: calc(20 * var(--u));
+      padding: calc(236 * var(--u)) calc(24 * var(--u)) calc(176 * var(--u));
+    }
+    .headline, .lede, .cta { position: static; transform: none; }
+    .headline {
+      font-size: calc(34 * var(--u)); line-height: calc(38 * var(--u)); letter-spacing: calc(-0.7 * var(--u));
+      white-space: normal; width: 100%;
+    }
+    .headline__in > span { display: inline; }
+    .lede { width: 100%; max-width: calc(330 * var(--u)); font-size: calc(15 * var(--u)); line-height: calc(23 * var(--u)); }
+    .lede br { display: none; }
+    .cta { margin-top: calc(8 * var(--u)); padding: calc(14 * var(--u)) calc(18 * var(--u)); font-size: calc(13 * var(--u)); }
+
+    .float { width: calc(140 * var(--u)); height: calc(105 * var(--u)); }
+    .card { border-radius: calc(8 * var(--u)); }
+    .f-community { left: calc(-44 * var(--u)); top: calc(110 * var(--u)); }
+    .f-noangel   { left: auto; right: calc(-40 * var(--u)); top: calc(132 * var(--u)); }
+    .f-phone     { left: calc(-30 * var(--u)); top: auto; bottom: calc(64 * var(--u)); }
+    .f-ui        { left: calc(50% - 70 * var(--u)); top: auto; bottom: calc(-44 * var(--u)); }
+    .f-care      { right: calc(-36 * var(--u)); top: auto; bottom: calc(36 * var(--u)); }
+
+    /* Projects stack: image on top, text underneath */
+    .projects {
+      --p: 1px; width: auto; overflow-x: clip;
+      padding: 72px 24px 96px; gap: 72px;
+    }
+    .project__link { flex-direction: column; align-items: stretch; gap: 24px; }
+    .project__thumb { width: 100%; height: auto; aspect-ratio: 660 / 350; border-radius: 12px; }
+    .project__go { left: 14px; bottom: 14px; width: 44px; height: 44px; }
+    .project__go svg { width: 14px; height: 14px; }
+    .project__info { width: 100%; }
+    .project__text { gap: 20px; }
+    .project__client { font-size: 14px; letter-spacing: 1px; }
+    .project__name { font-size: 24px; line-height: 30px; letter-spacing: -0.02em; }
+    .project__desc { font-size: 16px; line-height: 26px; }
+    .project__cta { margin-top: 8px; padding: 11px 16px; }  }
+
+  /* ---------- Below the projects: image strip, testimonials, tools ----------
+     Same scale as the project list: 1 Figma px = 1p on the 1440 canvas, capped at 1×. */
+  .strip, .connections, .tools { --p: min(calc(100vw / 1440), calc(1200px / 1440)); }
+
+  /* Image strip: 320×240 tiles, 43px apart, sliding sideways (the .marquee code below moves it) */
+  .strip { --gap: calc(43 * var(--p)); margin-top: calc(124 * var(--p)); }
+  .strip__card {
+    flex-shrink: 0; overflow: clip; width: calc(320 * var(--p)); height: calc(240 * var(--p));
+    border-radius: calc(8 * var(--p)); background: #e9e9ee;
+  }
+  .strip__card img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  /* hover (Figma 160:4781): a gradient from clear to 60% black, then client / year and the work in white, bottom left */
+  .strip__card { position: relative; margin: 0; }
+  .strip__card::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 7.2%, rgba(0,0,0,.6) 91%);
+    opacity: 0; transition: opacity .45s ease;
+  }
+  .strip__info {
+    position: absolute; z-index: 1; left: calc(20.69 * var(--p)); bottom: calc(20.57 * var(--p)); color: #fff;
+    opacity: 0; transform: translateY(calc(10 * var(--p)));
+    transition: opacity .45s ease, transform .6s cubic-bezier(.22,1,.36,1);
+  }
+  .strip__meta {
+    display: block; font-weight: 500; font-size: calc(14 * var(--p)); line-height: calc(22.895 * var(--p));
+    letter-spacing: calc(.98 * var(--p)); text-transform: uppercase;
+  }
+  .strip__what {
+    display: block; width: calc(258.4 * var(--p)); margin-top: calc(-2.37 * var(--p));
+    font-size: calc(16 * var(--p)); line-height: calc(29 * var(--p)); letter-spacing: calc(-.32 * var(--p));
+  }
+  .strip__card:hover::after, .strip__card:hover .strip__info { opacity: 1; }
+  .strip__card:hover .strip__info { transform: none; }
+  @media (prefers-reduced-motion: reduce) { .strip__info { transform: none; } }
+
+  /* Testimonials */
+  .connections { margin-top: calc(10 * var(--p)); }   /* title 192px below the last project, as in Figma (the project list already ends with its own space) */
+  .connections__title {
+    margin: 0; text-align: center; color: var(--ink);
+    font-weight: 800; font-size: calc(50.01 * var(--p)); line-height: calc(54 * var(--p)); letter-spacing: -0.02em;
+  }
+  .connections__title span { display: block; }
+  /* green line under "connections" (Figma 161:5610): same stroke as the hero; placed in % of the word and em of the title.
+     It draws itself in when the title scrolls into view (the script adds .is-in). */
+  .connections__title .mark { font-style: normal; }
+  .connections__title .underline--onview {
+    left: -0.41%; top: 0.44em; width: 96.59%; height: 0.82em;
+    animation: none; transition: clip-path 1.1s cubic-bezier(.65,0,.35,1) .25s;
+  }
+  .connections__title.is-in .underline--onview { clip-path: inset(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) { .connections__title .underline--onview { transition: none; } }
+
+  /* Self-scrolling rows (testimonials and tools). JS copies the items once so the loop is seamless;
+     the row pauses while hovered. With reduced motion it is a plain sideways-scrolling row. */
+  .marquee { overflow-x: clip; }
+  .marquee__track {
+    display: flex; width: max-content; gap: var(--gap); padding-right: var(--gap);
+    animation: marquee var(--dur, 60s) linear infinite;
+  }
+  .marquee:hover .marquee__track, .marquee:focus-within .marquee__track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { overflow-x: auto; scrollbar-width: none; }
+    .marquee__track { animation: none; }
+  }
+
+  /* 77px under the title in Figma; 10px of it is padding so the card shadows aren't clipped */
+  .quotes { --gap: calc(38 * var(--p)); margin-top: calc(67 * var(--p)); padding: calc(10 * var(--p)) 0 calc(24 * var(--p)); }
+  .quotes {
+    position: relative;   /* card positions are measured from the row */
+    overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; outline: none;
+  }
+  .quotes::-webkit-scrollbar { display: none; }
+  /* testimonials: open hand to pull the row with the mouse, closed hand while pulling */
+  @media (hover: hover) and (pointer: fine) {
+    .quotes { cursor: grab; }
+    .quotes.is-grabbing { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+  }
+  .quotes__track {
+    display: flex; align-items: flex-start; gap: var(--gap); width: max-content;
+    padding-inline: calc(50vw - 372.9 * var(--p) / 2);   /* lets the first and last card sit in the middle */
+  }
+  .quote { scroll-snap-align: center; }
+  /* long thin arrows under the row (after studio-novembre.com) */
+  .quotes-nav { display: flex; justify-content: center; gap: calc(90 * var(--p)); margin-top: calc(36 * var(--p)); }
+  .quotes-nav__btn {
+    padding: calc(10 * var(--p)) 0; border: 0; background: none; color: var(--ink); cursor: pointer;
+    transition: opacity .3s ease;
+  }
+  .quotes-nav__btn svg {
+    display: block; width: calc(35 * var(--p)); height: calc(12 * var(--p)); overflow: visible;   /* half the first size */
+    fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round;
+    transition: translate .4s cubic-bezier(.22,1,.36,1);
+  }
+  .quotes-nav__btn--prev svg { rotate: 180deg; }
+  .quotes-nav__btn:hover svg { translate: 4px 0; }
+  .quotes-nav__btn--prev:hover svg { translate: -4px 0; }
+  .quotes-nav__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .quote {
+    flex-shrink: 0; width: calc(372.9 * var(--p)); margin: 0;
+    display: flex; flex-direction: column; justify-content: center; gap: calc(30 * var(--p));
+    padding: calc(37 * var(--p)) calc(18 * var(--p));
+    background: #fff; border: 1px solid #eff0f2; border-radius: calc(8 * var(--p));
+    box-shadow: 0 6px 10px rgba(0,0,0,.07);
+  }
+  .quote blockquote { margin: 0; color: #171717; font-weight: 400; font-size: calc(16 * var(--p)); line-height: calc(29 * var(--p)); }
+  .quote figcaption { display: flex; flex-direction: column; }
+  .quote__name { color: #171717; font-weight: 700; font-size: calc(16 * var(--p)); line-height: calc(29 * var(--p)); }
+  .quote__role { color: #6c6a6a; font-weight: 400; font-size: calc(11 * var(--p)); line-height: calc(12 * var(--p)); }
+
+  /* Tools */
+  .tools {
+    margin-top: calc(67 * var(--p));   /* 91 in Figma, minus the row's 24 bottom padding for the card shadows */
+    background: #f3f4f6; padding: calc(32 * var(--p)) 0;
+    display: flex; flex-direction: column; gap: calc(26 * var(--p));
+  }
+  .tools__title {
+    margin: 0; text-align: center; text-transform: uppercase; color: #939393;
+    font-weight: 500; font-size: calc(12 * var(--p)); line-height: calc(22.895 * var(--p)); letter-spacing: calc(0.84 * var(--p));
+  }
+  .tools__list { --gap: calc(16 * var(--p)); }
+  .tools__list ul { margin: 0; padding: 0; list-style: none; align-items: center; }
+  .tool {
+    flex-shrink: 0; display: flex; align-items: center; gap: calc(10 * var(--p));
+    height: calc(50 * var(--p)); padding: 0 calc(20 * var(--p));
+    background: #fdfdfd; border: 1px solid #e6e6e7; border-radius: 100px;
+    color: #4d4d4d; font-weight: 500; font-size: calc(17 * var(--p)); line-height: calc(18 * var(--p));
+    letter-spacing: -0.02em; white-space: nowrap;
+  }
+  .tool img { display: block; width: calc(var(--w, 24) * var(--p)); height: calc(var(--h, 24) * var(--p)); }
+
+  /* Footer (styles in css/footer.css): sits right under the tools band, as in Figma */
+  .site-footer { --p: min(calc(100vw / 1440), calc(1200px / 1440)); --ease: cubic-bezier(.2,.8,.2,1); margin-top: 0; }
+  .site-footer p, .site-footer h2 { margin: 0; }   /* the project pages reset these globally */
+  .site-footer .squiggle {
+    position: absolute; pointer-events: none; max-width: none;
+    clip-path: inset(0 100% 0 0); transition: clip-path 1s cubic-bezier(.65,0,.35,1) .35s;
+  }
+  .site-footer .is-in .squiggle { clip-path: inset(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) { .site-footer .squiggle { clip-path: none; transition: none; } }
+
+  @media (max-width: 767px) {
+    .site-footer { --p: 1px; }
+    .strip, .connections, .tools { --p: 1px; }
+    .strip { --gap: 16px; margin-top: 8px; }
+    .strip__card { width: 260px; height: 195px; }
+    .connections { margin-top: 88px; }
+    .connections__title { font-size: 32px; line-height: 36px; padding: 0 24px; }
+    .connections__title span { display: inline; }
+    .quotes { --gap: 16px; margin-top: 40px; }
+    .quotes__track { padding-inline: calc(50vw - 150px); }
+    .quotes-nav { gap: 64px; margin-top: 20px; }
+    .quotes-nav__btn svg { width: 28px; height: 10px; }
+    .quote { width: 300px; padding: 28px 20px; gap: 24px; }
+    .quote blockquote { font-size: 15px; line-height: 25px; }
+    .tools { margin-top: 48px; }
+    .tool { height: 44px; padding: 0 16px; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky bar: drops in once the header's logo and menu have scrolled away -->
+<div class="topbar" aria-hidden="true">
+  <a class="brand" href="#top" aria-label="CAT — back to top" tabindex="-1">
+    <img class="logo__cat"  src="assets/cat.svg" alt="">
+    <img class="logo__a"    src="assets/cat-a.svg" alt="">
+    <img class="logo__plus" src="assets/plus.svg" alt="">
+  </a>
+  <nav class="nav" aria-label="Primary (sticky)">
+    <a href="#top" tabindex="-1">HOME</a>
+    <a href="#work" tabindex="-1">WORK</a>
+    <a href="about.html" tabindex="-1">ABOUT</a>
+  </nav>
+</div>
+
+<header class="header" id="top">
+  <div class="header__bg" aria-hidden="true"></div>
+
+  <!-- Logo -->
+  <a class="logo" href="#top" aria-label="CAT — home">
+    <img class="logo__cat"  src="assets/cat.svg" alt="">
+    <img class="logo__a"    src="assets/cat-a.svg" alt="">
+    <img class="logo__plus" src="assets/plus.svg" alt="">
+  </a>
+  <p class="tagline">Product designer based in Porto</p>
+
+  <!-- Nav -->
+  <nav class="nav" aria-label="Primary">
+    <a href="#top">HOME</a>
+    <a href="#work">WORK</a>
+    <a href="about.html">ABOUT</a>
+  </nav>
+
+  <!-- Floating cards. Images come from header/<data-folder>/ (see update-images.py).
+       data-depth: how strongly each reacts to the cursor; higher = closer -->
+  <div class="float f-ui" data-depth="0.55">
+    <div class="card" data-folder="image1" role="img" aria-label="Project images" style="animation-delay:.15s"></div>
+  </div>
+
+  <div class="float f-community" data-depth="0.8">
+    <div class="card" data-folder="image2" role="img" aria-label="Project images" style="animation-delay:.33s"></div>
+  </div>
+
+  <div class="float f-noangel" data-depth="1">
+    <div class="card" data-folder="image3" role="img" aria-label="Project images" style="animation-delay:.51s"></div>
+  </div>
+
+  <div class="float f-phone" data-depth="1.25">
+    <div class="card" data-folder="image4" role="img" aria-label="Project images" style="animation-delay:.69s"></div>
+  </div>
+
+  <!-- Hero copy -->
+  <div class="hero" data-depth="0.12">
+    <h1 class="headline"><span class="headline__in"><span>Catching the <em class="mark">user’s sigh<img class="underline" src="assets/underline.svg" alt="" aria-hidden="true"></em> </span><span>before they give up.</span></span></h1>
+    <p class="lede">From AI tools to an app used by nearly a million people, I turn quiet frustrations into<br> products people trust, and messy projects into ones teams love.</p>
+    <a class="cta" href="#work">
+      VIEW FEATURED WORK
+      <span class="cta__icon" aria-hidden="true"><img src="assets/arrow.svg" alt=""><img src="assets/arrow.svg" alt=""></span>
+    </a>
+  </div>
+
+  <div class="float f-care float--front" data-depth="1.5">
+    <div class="card" data-folder="image5" role="img" aria-label="Project images" style="animation-delay:.87s"></div>
+  </div>
+</header>
+
+<!-- Projects: one block per entry in projects/projects.js, built from the template below -->
+<section class="projects" id="work" aria-label="Work"></section>
+
+<!-- Image strip: more work, sliding sideways without stopping (pauses on hover).
+     Ten 320×240 tiles exported from Figma (assets/strip/work-01 … work-10); add or remove a tile to change it.
+     Hovering a tile shows a dark gradient with its client / year and what the work was (the figcaption). -->
+<!-- Hidden for now (homepage simplified, Figma 161:5385): kept to be reused on the About page. Remove `hidden` to show it again. -->
+<div class="marquee strip" role="region" aria-label="More work" hidden>
+  <div class="marquee__track">
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-01.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">BABOOM / 2013–2026</span><span class="strip__what">Lead Designer · Music Platform</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-02.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">BLOGGLE / 2026</span><span class="strip__what">AI Agent Landing Page</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-03.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">PRISMM / 2026</span><span class="strip__what">Agency Website Design</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-04.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">BLOGGLE / 2026</span><span class="strip__what">App-wide Shopify Polaris Redesign</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-05.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">SOUR / 2025</span><span class="strip__what">Brand &amp; Creative Direction</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-06.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">MINDERA / 2022</span><span class="strip__what">Event Poster Design</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-07.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">SOUR / 2025</span><span class="strip__what">E-commerce Website Design</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-08.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">ACASO / 2011</span><span class="strip__what">Brand Identity</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-09.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">MINDERA / 2021</span><span class="strip__what">Developer-focused Brand Campaign</span></figcaption></figure>
+    <figure class="strip__card"><img decoding="async" src="assets/strip/work-10.webp" alt=""><figcaption class="strip__info"><span class="strip__meta">SKA / 2010</span><span class="strip__what">Shopping Centre Campaign</span></figcaption></figure>
+  </div>
+</div>
+
+<!-- Testimonials -->
+<section class="connections" aria-labelledby="connections-title">
+  <h2 class="connections__title" id="connections-title"><span>The <em class="mark">connections<img class="underline underline--onview" src="assets/underline.svg" alt="" aria-hidden="true"></em></span> <span>made along the way</span></h2>
+  <!-- Testimonials: an endless row you move with the arrows below (no autoplay); it opens on the middle card -->
+  <div class="quotes" id="quotes" tabindex="-1">
+    <div class="quotes__track">
+      <figure class="quote">
+        <blockquote>“...always pushing forward the user experience, very meticulous with details and attention to users input. She is a funny and adorable person to work with and an excellent designer...”</blockquote>
+        <figcaption><span class="quote__name">Patrick Marques</span><span class="quote__role">Software Engineer · BABOOM</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“Thanks for all your hard work - you've done some fantastic work, and really appreciated the lively honest debates we've had...”</blockquote>
+        <figcaption><span class="quote__name">Adam Ellis</span><span class="quote__role">Product Manager · Waitrose</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“...your knowledge and passion has made such a contribution to our customers and the WR business.”</blockquote>
+        <figcaption><span class="quote__name">James Kay</span><span class="quote__role">Digital Product Lead · Waitrose</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“You should be immensely proud of all the work on the app, I don’t think there’s an area of the app that you didn’t touch! I think the standout piece was the homescreen evolution...”</blockquote>
+        <figcaption><span class="quote__name">Matt Art</span><span class="quote__role">Product Design Manager · Waitrose</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“...you made a huge impact, you are the best at what you do and you have been always fun, supportive and bringing positive energy.”</blockquote>
+        <figcaption><span class="quote__name">Joana Ataíde</span><span class="quote__role">QA Analyst · Mindera</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“...you are an amazing designer and team player. Your new work team will be very lucky to have you.”</blockquote>
+        <figcaption><span class="quote__name">Kate Fawbert-Lester</span><span class="quote__role">Delivery Lead · Waitrose</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“I recommend Cátia without hesitation and especially applaud her ability to deliver high-quality, creative work under very tight deadlines. She is committed, highly responsible, and a pleasure to work with. Highly recommended!”</blockquote>
+        <figcaption><span class="quote__name">Bárbara Campos</span><span class="quote__role">Freelance Client</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="quotes-nav">
+    <button class="quotes-nav__btn quotes-nav__btn--prev" type="button" aria-controls="quotes" aria-label="Previous testimonial"><svg viewBox="0 0 70 24" aria-hidden="true"><path d="M1 12h68M58 1.5 68.5 12 58 22.5" vector-effect="non-scaling-stroke"/></svg></button>
+    <button class="quotes-nav__btn" type="button" aria-controls="quotes" aria-label="Next testimonial"><svg viewBox="0 0 70 24" aria-hidden="true"><path d="M1 12h68M58 1.5 68.5 12 58 22.5" vector-effect="non-scaling-stroke"/></svg></button>
+  </div>
+</section>
+
+<!-- Tools (icon sizes in Figma px via --w / --h when not 24×24) -->
+<section class="tools" aria-labelledby="tools-title">
+  <h2 class="tools__title" id="tools-title">The tools behind the work</h2>
+  <div class="marquee tools__list">
+    <ul class="marquee__track">
+      <li class="tool"><img src="assets/tools/adobe-cc.svg" alt="">Adobe CC</li>
+      <li class="tool"><img src="assets/tools/figma.svg" alt="">Figma</li>
+      <li class="tool"><img src="assets/tools/claude.svg" alt="">Claude</li>
+      <li class="tool"><img src="assets/tools/linear.svg" alt="">Linear</li>
+      <li class="tool"><img src="assets/tools/contentsquare.svg" alt="" style="--w:36.154;--h:16">Contentsquare</li>
+      <li class="tool"><img src="assets/tools/loom.svg" alt="">Loom</li>
+      <li class="tool"><img src="assets/tools/jira.svg" alt="">Jira</li>
+      <li class="tool"><img src="assets/tools/miro.svg" alt="">Miro</li>
+      <li class="tool"><img src="assets/tools/google-analytics.svg" alt="">Google Analytics</li>
+      <li class="tool"><img src="assets/tools/slack.svg" alt="">Slack</li>
+      <li class="tool"><img src="assets/tools/mobbin.svg" alt="" style="--w:34.75;--h:16">Mobbin</li>
+      <li class="tool"><img src="assets/tools/usertesting.svg" alt="" style="--w:18.618;--h:24">Usertesting</li>
+      <li class="tool"><img src="assets/tools/v0.svg" alt="">V0 by vercel</li>
+      <li class="tool"><img src="assets/tools/lovable.svg" alt="" style="--w:19.712;--h:20">Lovable</li>
+      <li class="tool"><img src="assets/tools/chatgpt.svg" alt="" style="--w:23.682;--h:24">ChatGPT</li>
+      <li class="tool"><img src="assets/tools/notion.svg" alt="">Notion</li>
+      <li class="tool"><img src="assets/tools/posthog.svg" alt="">PostHog</li>
+      <li class="tool"><img src="assets/tools/microsoft-clarity.svg" alt="" style="--w:24;--h:21.073">Microsoft Clarity</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Footer: shared with the project pages, text and links in js/footer.js.
+     The landing page shows the short version (no "More selected work", no "Back to top"). -->
+<footer class="site-footer site-footer--simple" data-more="off" data-top="off"></footer>
+<script src="js/footer.js"></script>
+
+<template id="project-template">
+  <article class="project">
+   <a class="project__link" href="#">
+    <div class="project__thumb">
+      <img alt="" loading="lazy">
+      <span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5 12.5 3.5M5.5 3.5h7v7"/></svg></span>
+    </div>
+    <div class="project__info">
+      <div class="project__text">
+        <h2 class="project__title">
+          <span class="project__client" data-in style="--d:.15s"></span>
+          <span class="project__name" data-in style="--d:.22s"></span>
+        </h2>
+        <div class="project__meta">
+          <ul class="project__tags" data-in style="--d:.3s"></ul>
+          <p class="project__desc" data-in style="--d:.37s"></p>
+        </div>
+      </div>
+      <span class="project__cta" data-in style="--d:.44s">VIEW PROJECT</span>
+    </div>
+   </a>
+  </article>
+</template>
+
+<!-- Project content, edit this file to change titles, tags and images -->
+<script src="projects/projects.js"></script>
+<script>
+(() => {
+  /* Sticky bar: drop it in once the header's logo, tagline and menu are all scrolled past,
+     lift it away when you scroll back up to them. */
+  const root = document.documentElement;
+  const bar = document.querySelector('.topbar');
+  const tagline = document.querySelector('.tagline');
+  let threshold = 0, stuck = false;
+  const measure = () => { threshold = tagline.getBoundingClientRect().bottom + scrollY; };
+  const update = () => {
+    const next = scrollY > threshold;
+    if (next === stuck) return;
+    stuck = next;
+    root.classList.toggle('is-stuck', stuck);
+    bar.setAttribute('aria-hidden', String(!stuck));
+    bar.querySelectorAll('a').forEach(a => a.tabIndex = stuck ? 0 : -1);
+  };
+  measure(); update();
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', () => { measure(); update(); });
+  document.fonts && document.fonts.ready.then(() => { measure(); update(); });
+})();
+
+(() => {
+  document.documentElement.classList.add('js');
+  const list = document.querySelector('.projects');
+  const tpl = document.getElementById('project-template');
+
+  (window.PROJECTS || []).forEach(p => {
+    const el = tpl.content.firstElementChild.cloneNode(true);
+    el.querySelector('.project__thumb img').src = p.image;
+    // alt stays empty: the image sits inside the link, whose text already names the project
+    el.querySelector('.project__client').textContent = p.client;
+    el.querySelector('.project__name').textContent = p.title;
+    el.querySelector('.project__desc').textContent = p.description;
+    el.querySelector('.project__tags').innerHTML = '';
+    p.tags.forEach(t => { const li = document.createElement('li'); li.textContent = t; el.querySelector('.project__tags').appendChild(li); });
+    el.querySelectorAll('a').forEach(a => a.href = p.link || '#');
+    list.appendChild(el);
+  });
+
+  // Animate each project in once, when a quarter of it is on screen
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+  list.querySelectorAll('.project').forEach(el => io.observe(el));
+})();
+
+(() => {
+  /* "Work" links and the "View featured work" button: glide down to the first case study,
+     stopping just below the sticky bar. Any wheel / touch / key input cancels the glide. */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = document.querySelector('.topbar');
+  const GAP = 40;                                   // breathing room under the sticky bar (px)
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;   // easeInOutCubic
+  let raf = 0;
+
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, stop, { passive: true }));
+
+  function glideTo(y) {
+    stop();
+    const from = scrollY, dist = y - from;
+    if (reduce || Math.abs(dist) < 2) return scrollTo(0, y);
+    const dur = Math.min(1400, Math.max(700, Math.abs(dist) * 0.9));
+    const t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / dur);
+      scrollTo(0, from + dist * ease(t));
+      raf = t < 1 ? requestAnimationFrame(step) : 0;
+    };
+    raf = requestAnimationFrame(step);
+  }
+
+  document.querySelectorAll('a[href="#work"]').forEach(a => a.addEventListener('click', e => {
+    const first = document.querySelector('.projects .project');
+    if (!first) return;                             // no projects: fall back to the normal jump
+    e.preventDefault();
+    const y = first.getBoundingClientRect().top + scrollY - (bar.offsetHeight || 0) - GAP;
+    glideTo(Math.max(0, y));
+    // move keyboard focus to the first case study without a second jump
+    first.querySelector('a')?.focus({ preventScroll: true });
+  }));
+
+  // "Home" in the menu: glide back to the top of the page
+  document.querySelectorAll('a[href="#top"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    glideTo(0);
+    history.replaceState(null, '', location.pathname);
+  }));
+})();
+</script>
+
+<!-- Image list for each card, generated by update-images.py -->
+<script src="header/images.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const header = document.querySelector('.header');
+  /* ---------- Per-card motion personalities ----------
+     Every layer responds to the cursor in its own way:
+       mx, my  – how far it travels (px at 1×) per unit of cursor X / Y. Negative = moves away
+                 from the cursor, positive = follows it. Mixing signs/axes makes cards drift in
+                 different directions at the same time.
+       rot     – degrees of rotation driven by cursor X (sign sets the spin direction)
+       ease    – how quickly it catches up (lower = lazier, floatier)
+       repel   – how strongly it gets pushed away when the cursor comes close to it (px)
+       float   – gentle idle bob amplitude (px), so cards never feel frozen */
+  const PERSONALITY = {
+    'f-ui':        { mx: -18, my:  26, rot: -1.6, ease: .06, repel: 40, float: 4 },  // top: follows vertically, slides opposite horizontally
+    'f-community': { mx:  34, my: -14, rot:  2.4, ease: .05, repel: 55, float: 6 },  // left: follows the cursor sideways
+    'f-noangel':   { mx: -38, my: -22, rot: -2.8, ease: .09, repel: 60, float: 5 },  // right: classic away-from-cursor parallax
+    'f-phone':     { mx:  22, my:  36, rot:  3.2, ease: .07, repel: 70, float: 7 },  // bottom-left: follows, strong vertical swing
+    'f-care':      { mx: -48, my:  18, rot: -2.0, ease: .04, repel: 65, float: 5 },  // bottom-right: big lazy horizontal drift
+    'hero':        { mx:  -5, my:  -4, rot:  0,   ease: .08, repel: 0,  float: 0 },  // copy: barely moves, anchors the depth
+  };
+  // Global strength of the mouse reaction (1 = full personality values above, 0 = off)
+  const INTENSITY = 0.4;
+
+  /* Which mouse motion the header uses:
+       'follow'  – every card follows the cursor in the same direction, nearer cards (higher
+                   data-depth) travel further, eased in smoothly. No rotation, push or bob.
+                   (In the style of fuser.studio's "Go make something new" section.)
+       'playful' – the original per-card personalities above: mixed directions, tilt, push-away, idle float. */
+  const MOTION_STYLE = 'follow';
+  const FOLLOW_MAX = 34;     // 'follow': px a card with data-depth 1 travels at the screen edge (at 1×)
+  const FOLLOW_EASE = 0.1;   // 'follow': how quickly cards catch up (~0.4s)
+
+  const items = [...document.querySelectorAll('[data-depth]')].map((el, i) => {
+    const key = Object.keys(PERSONALITY).find(k => el.classList.contains(k));
+    return { el, p: PERSONALITY[key], depth: +el.dataset.depth || 0, x: 0, y: 0, r: 0, phase: i * 1.7 };
+  });
+
+  /* ---------- Mouse parallax ---------- */
+  let tx = 0, ty = 0;              // cursor, -1..1 from viewport centre
+  let px = -1e4, py = -1e4;        // cursor, raw px (for proximity)
+
+  // Phones use the 390px mobile canvas; on those the cards drift with scroll instead of the mouse
+  const mobileMQ = matchMedia('(max-width: 767px)');
+  const unit = () => mobileMQ.matches ? innerWidth / 390 : Math.min(innerWidth / 1440, innerHeight / 956, 1.25);
+  const SCROLL_DEPTH = 0.18;   // mobile: how far cards drift per px scrolled, times their data-depth
+
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;   // touches would make the cards jump
+    tx = (e.clientX / innerWidth) * 2 - 1;
+    ty = (e.clientY / innerHeight) * 2 - 1;
+    px = e.clientX; py = e.clientY;
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { tx = 0; ty = 0; px = py = -1e4; });
+
+  function tick(t) {
+    // skip frames while the window has no size (minimised / hidden) so NaN never sticks
+    if (!innerWidth || !innerHeight || !Number.isFinite(tx + ty)) { tx = ty = 0; return requestAnimationFrame(tick); }
+    const u = unit();
+    // fade the effect out as the header scrolls away
+    const visible = Math.max(0, 1 - window.scrollY / (header.offsetHeight || 1));
+    const radius = 420 * u;
+    for (const it of items) {
+      const { p } = it;
+      const follow = MOTION_STYLE === 'follow';
+      const isCopy = it.el.classList.contains('hero');
+      let gx = follow ? (isCopy ? 0 : tx * FOLLOW_MAX * it.depth * u) : tx * p.mx * u * INTENSITY;
+      let gy = follow ? (isCopy ? 0 : ty * FOLLOW_MAX * it.depth * u) : ty * p.my * u * INTENSITY;
+      let gr = follow ? 0 : tx * p.rot * INTENSITY;
+
+      // proximity: push the card away from a nearby cursor (skip while hovering it)
+      if (!follow && p.repel && !it.el.classList.contains('is-hover')) {   // don't push away a card you're hovering
+        const b = it.el.getBoundingClientRect();
+        const cx = b.left + b.width / 2 - it.x, cy = b.top + b.height / 2 - it.y;
+        const dx = cx - px, dy = cy - py, d = Math.hypot(dx, dy);
+        if (d < radius && d > 0) {
+          const f = (1 - d / radius) ** 2 * p.repel * u * INTENSITY;
+          gx += (dx / d) * f; gy += (dy / d) * f;
+          gr += (dx / d) * f * 0.03;
+        }
+      }
+
+      // idle float
+      if (!follow) {
+        gy += Math.sin(t / 1000 * 0.8 + it.phase) * p.float * u;
+        gx += Math.cos(t / 1000 * 0.6 + it.phase) * p.float * 0.5 * u;
+      }
+
+      // mobile depth: nearer cards (higher data-depth) slide up faster as you scroll
+      const sy = mobileMQ.matches ? -window.scrollY * it.depth * SCROLL_DEPTH : 0;
+
+      const ease = follow ? FOLLOW_EASE : p.ease;
+      it.x += (gx * visible - it.x) * ease;
+      it.y += (gy * visible + sy - it.y) * ease;
+      it.r += (gr * visible - it.r) * ease;
+      it.el.style.transform = `translate3d(${it.x.toFixed(2)}px, ${it.y.toFixed(2)}px, 0) rotate(${it.r.toFixed(3)}deg)`;
+    }
+    requestAnimationFrame(tick);
+  }
+  if (!reduce) requestAnimationFrame(tick);
+
+  /* ---------- Per-card image folders ----------
+     Each card plays the images in its own folder (header/image1 … image5), listed in
+     header/images.js by update-images.py. On a random timer per card it fades to the next image
+     in its folder, in name order, looping back to the first. A folder with one image just stays
+     put; an empty or missing folder hides that card. */
+  const SWAP_MIN = 8000, SWAP_MAX = 14000;   // ms between swaps, per card
+  const SWAP_DURATION = 200;                  // ms for the fade itself
+  const FIRST_ORDER = ['image3', 'image4'];   // these cards swap first, in this order…
+  const FIRST_SWAP = 2500;                    // …this long after the page loads (ms), right after the entrance
+  const FIRST_GAP = [1500, 2000];             // each next card follows this far apart (ms); the rest in random order
+  const IMAGES = window.HEADER_IMAGES || {};
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+  /* Simple crossfade: the new image fades in on top while the old one fades out.
+     The old one holds until 60% so the card never dips to the background mid-fade. */
+  const FADE_IN  = [{ opacity: 0 }, { opacity: 1 }];
+  const FADE_OUT = [{ opacity: 1 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }];
+
+  function makeSlide(src) {
+    const slide = document.createElement('div');
+    slide.className = 'slide';
+    const img = document.createElement('img');
+    img.className = 'cover'; img.src = src; img.alt = '';
+    slide.appendChild(img);
+    return slide;
+  }
+  function crossfadeTo(container, src) {
+    const oldSlide = container.querySelector('.slide:last-of-type');
+    const slide = makeSlide(src);
+    if (!oldSlide) { container.prepend(slide); return; }
+    oldSlide.after(slide);
+    const opts = { duration: SWAP_DURATION, easing: 'linear', fill: 'both' };
+    oldSlide.animate(FADE_OUT, opts);
+    slide.animate(FADE_IN, opts);
+    // clean up on a timer (animation 'finished' can stall in background tabs)
+    setTimeout(() => {
+      container.querySelectorAll('.slide').forEach(s => { if (s !== slide) s.remove(); });
+      slide.getAnimations().forEach(a => a.cancel());
+    }, SWAP_DURATION + 80);
+  }
+
+  const cards = [...document.querySelectorAll('.float .card')].filter(card => {
+    card._images = IMAGES[card.dataset.folder] || [];
+    card._idx = 0;
+    if (!card._images.length) { card.parentElement.hidden = true; return false; }
+    card.prepend(makeSlide(card._images[0]));
+    card._images.slice(1).forEach(src => { new Image().src = src; });   // preload the rest
+    return true;
+  });
+
+  function swap(card) {
+    if (document.hidden) return schedule(card);
+    card._idx = (card._idx + 1) % card._images.length;
+    crossfadeTo(card, card._images[card._idx]);
+    schedule(card);
+  }
+  function schedule(card, delay = rand(SWAP_MIN, SWAP_MAX)) {
+    clearTimeout(card._swapTimer);
+    if (card._images.length < 2) return;
+    card._swapTimer = setTimeout(() => swap(card), delay * (reduce ? 2 : 1));
+  }
+  // first round: the FIRST_ORDER cards go first, in that order, then the others one by one in
+  // random order; after their first swap every card keeps its own 8–14s rhythm
+  const fixed = FIRST_ORDER.map(f => cards.find(c => c.dataset.folder === f)).filter(Boolean);
+  const rest = cards.filter(c => !fixed.includes(c)).sort(() => Math.random() - 0.5);
+  let at = FIRST_SWAP;
+  [...fixed, ...rest].forEach((card, i) => {
+    if (i > 0) at += rand(...FIRST_GAP);
+    schedule(card, at);
+  });
+
+  cards.forEach(card => {
+    card.addEventListener('animationend', () => { card.style.animation = 'none'; card.style.opacity = 1; });
+
+    // (no hover effect on the header cards)
+  });
+})();
+</script>
+<script>
+(() => {
+  /* Self-scrolling rows: copy the items once (hidden from screen readers) so the row can loop
+     seamlessly by moving half its width, and set the speed in px per second. */
+  const SPEED = { tools: 40, strip: 40 };
+  document.querySelectorAll('.marquee').forEach(m => {
+    const track = m.querySelector('.marquee__track');
+    [...track.children].forEach(el => {
+      const c = el.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      track.appendChild(c);
+    });
+    const speed = m.classList.contains('strip') ? SPEED.strip : SPEED.tools;
+    const setDur = () => track.style.setProperty('--dur', (track.scrollWidth / 2 / speed) + 's');
+    setDur();
+    addEventListener('resize', setDur);
+    document.fonts && document.fonts.ready.then(setDur);
+  });
+
+  // Testimonials: an endless row moved by the arrows (no autoplay). The cards are copied once before and once
+  // after (copies hidden from screen readers); after each move, if we've drifted into a copy, the row jumps
+  // to the same card in the middle set, which looks identical, so there is never a first or last card.
+  const quotes = document.getElementById('quotes');
+  if (quotes) {
+    const track = quotes.querySelector('.quotes__track');
+    const originals = [...track.children];
+    const n = originals.length;
+    const copy = el => { const c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.inert = true; return c; };
+    track.prepend(...originals.map(copy));
+    track.append(...originals.map(copy));
+    const cards = [...track.children];
+    const [prev, next] = document.querySelectorAll('.quotes-nav__btn');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const centreOf = card => card.offsetLeft + card.offsetWidth / 2 - quotes.clientWidth / 2;
+    const current = () => cards.reduce((best, c, i) =>
+      Math.abs(centreOf(c) - quotes.scrollLeft) < Math.abs(centreOf(cards[best]) - quotes.scrollLeft) ? i : best, 0);
+    let target = null;
+    const jump = i => { quotes.style.scrollSnapType = 'none'; quotes.scrollLeft = centreOf(cards[i]); quotes.style.scrollSnapType = ''; };
+    const recentre = () => {               // back into the middle set, invisibly
+      const i = current();
+      if (i < n) jump(i + n);
+      else if (i >= 2 * n) jump(i - n);
+      target = null;
+    };
+    const go = step => {
+      if (target === null) target = current();
+      target += step;
+      if (target < 0 || target >= cards.length) { recentre(); target = current() + step; }
+      quotes.scrollTo({ left: centreOf(cards[target]), behavior: reduce ? 'auto' : 'smooth' });
+      if (reduce) recentre();
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    // Grab and pull with the mouse (fingers already swipe it natively). While pulling the snapping is off;
+    // on release it glides to the nearest card, then the usual recentring keeps it endless.
+    let grab = null;
+    quotes.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      grab = { id: e.pointerId, x: e.clientX, left: quotes.scrollLeft, moved: false, v: 0, t: performance.now() };
+    });
+    addEventListener('pointermove', e => {
+      if (!grab || e.pointerId !== grab.id) return;
+      const dx = e.clientX - grab.x;
+      if (!grab.moved) {
+        if (Math.abs(dx) < 4) return;
+        grab.moved = true; target = null;
+        quotes.classList.add('is-grabbing'); quotes.style.scrollSnapType = 'none';
+        try { quotes.setPointerCapture(grab.id); } catch {}
+      }
+      // stay inside the middle set: when the pull nears a copy, shift by one whole set (looks identical)
+      const set = centreOf(cards[n]) - centreOf(cards[0]);
+      let want = grab.left - dx;
+      if (want < centreOf(cards[n])) { grab.left += set; want += set; }
+      else if (want > centreOf(cards[2 * n - 1])) { grab.left -= set; want -= set; }
+      const now = performance.now(), before = quotes.scrollLeft;
+      quotes.scrollLeft = want;
+      const step = quotes.scrollLeft - before;
+      if (Math.abs(step) < set / 2) grab.v = step / Math.max(16, now - grab.t);   // px per ms (ignores the set shift)
+      grab.t = now;
+    });
+    const release = e => {
+      if (!grab || (e && e.pointerId !== grab.id)) return;
+      const g = grab; grab = null;
+      quotes.classList.remove('is-grabbing');
+      if (!g.moved) { quotes.style.scrollSnapType = ''; return; }
+      // settle on the nearest card; a quick flick carries on to the next one in that direction (one card at most)
+      const w = centreOf(cards[1]) - centreOf(cards[0]);
+      const flick = performance.now() - g.t < 80 ? Math.max(-w * .6, Math.min(w * .6, g.v * 200)) : 0;
+      const aim = quotes.scrollLeft + flick;
+      const i = cards.reduce((best, c, k) => Math.abs(centreOf(c) - aim) < Math.abs(centreOf(cards[best]) - aim) ? k : best, 0);
+      quotes.scrollTo({ left: centreOf(cards[i]), behavior: reduce ? 'auto' : 'smooth' });
+      setTimeout(() => { quotes.style.scrollSnapType = ''; }, 600);
+    };
+    addEventListener('pointerup', release); addEventListener('pointercancel', release);
+    quotes.addEventListener('dragstart', e => e.preventDefault());
+    let settle;
+    quotes.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { if (!grab) recentre(); }, 140); }, { passive: true });
+    const start = () => jump(n + Math.floor(n / 2));   // the middle card of the middle set
+    start();
+    let w = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; start(); } });
+    document.fonts && document.fonts.ready.then(start);
+  }
+
+  // "The connections": draw the green line under "connections" when the title scrolls into view
+  const connTitle = document.querySelector('.connections__title');
+  if (connTitle) {
+    const cio = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { connTitle.classList.add('is-in'); cio.disconnect(); }
+    }), { threshold: 0.6 });
+    cio.observe(connTitle);
+  }
+
+  // Footer: draw the squiggle under "sigh" when the headline scrolls into view
+  const headline = document.querySelector('.footer-contact__headline');
+  if (headline) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { headline.classList.add('is-in'); io.disconnect(); }
+    }), { threshold: 0.5 });
+    io.observe(headline);
+  }
+})();
+</script>
+<script src="js/nav-roll.js"></script>
+</body>
+</html>

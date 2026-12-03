@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waitrose — CAT, Product Designer</title>
+<!-- Pluto Sans, self-hosted in fonts/ -->
+<!-- Favicon: the green "sigh" line (favicon.svg; PNG fallback and iPhone home-screen icon) -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>/* browsers that can't show AVIF/WebP images: fall back to the original PNG, then JPG */
+  addEventListener('error', e => { const i = e.target, m = i.tagName === 'IMG' && (i.getAttribute('src') || '').match(/^(.*)\.(avif|webp|png)$/);
+    if (!m) return; if (m[2] !== 'png') { i.dataset.fb = 'png'; i.src = m[1] + '.png'; } else if (i.dataset.fb === 'png') { i.dataset.fb = 'jpg'; i.src = m[1] + '.jpg'; } }, true);</script>
+<link rel="stylesheet" href="fonts/pluto-sans.css">
+<link rel="stylesheet" href="css/project.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/nav-roll.css">
+<link rel="stylesheet" href="css/waitrose.css">
+<!-- Mark JS as available before the first paint, so the hero starts hidden and animates in -->
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<!--
+  WAITROSE — case study page
+  ──────────────────────────
+  Every section below is marked with a ═══ banner. Edit the text in place.
+  Images live in projects/waitrose/case-study/, one folder per section:
+    hero/                 hero.png
+    overview/             app-of-the-day.png
+    at-a-glance/          squiggle.svg, star.svg
+    01-research/          photos.png
+    02-app/               card-1-1.png … card-2-4.png    (two-row sideways gallery: card-ROW-COLUMN)
+    03-strategy/          panel-1.png … panel-3.png       (sideways gallery), home-screens/ (phone + 6 floating screens, from Figma)
+    04-accessibility/     card-1-1.png … card-2-4.png    (two-row sideways gallery), moment.png
+    05-ways-of-working/   panel-1.png, panel-2.png        (sideways gallery)
+  To swap an image, replace the file and keep its name, or change the src below.
+  data-reveal = fades/slides in on scroll; style="--d:.1s" delays it.
+  Page-only styles: css/waitrose.css
+-->
+
+<!-- Sticky bar: drops in once the header has scrolled away (shared, no need to edit) -->
+<div class="topbar" aria-hidden="true">
+  <a class="brand" href="index.html" aria-label="CAT — home" tabindex="-1">
+    <img class="logo__cat" src="assets/cat.svg" alt=""><img class="logo__a" src="assets/cat-a.svg" alt=""><img class="logo__plus" src="assets/plus.svg" alt="">
+  </a>
+  <nav class="nav" aria-label="Primary (sticky)"><a href="index.html" tabindex="-1">HOME</a><a href="index.html#work" tabindex="-1">WORK</a><a href="about.html" tabindex="-1">ABOUT</a></nav>
+</div>
+
+<div class="wrap">
+
+  <!-- Header: logo + menu -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="CAT — home">
+      <img class="logo__cat" src="assets/cat.svg" alt=""><img class="logo__a" src="assets/cat-a.svg" alt=""><img class="logo__plus" src="assets/plus.svg" alt="">
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="index.html">HOME</a><a href="index.html#work">WORK</a><a href="about.html">ABOUT</a></nav>
+  </header>
+
+  <main>
+
+  <!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+  <section class="hero">
+    <p class="hero__client" data-reveal>Waitrose</p>
+    <h1 class="hero__title" data-reveal style="--d:.08s"><span>Making everyday shopping</span> <span>work for everyone</span></h1>
+    <ul class="tags" data-reveal style="--d:.16s">
+      <li>2017 — 2023</li>
+      <li>MOBILE APP</li>
+      <li>E-COMMERCE</li>
+    </ul>
+    <div class="hero__image" data-reveal style="--d:.24s">
+      <img fetchpriority="high" src="projects/waitrose/case-study/hero/hero.webp" alt="Waitrose app screens: bakery, organic shop, categories and Waitrose brands">
+    </div>
+
+    <!-- Project facts -->
+    <dl class="facts" data-reveal>
+      <div><dt class="eyebrow">Role</dt><dd>Senior Product Designer<br>(Part of a 6-designer team)</dd></div>
+      <div><dt class="eyebrow">Timeline</dt><dd>2017 — 2023</dd></div>
+      <div><dt class="eyebrow">Scope</dt><dd>Product design, research, accessibility, design ops</dd></div>
+      <div><dt class="eyebrow">Team</dt><dd>Design team of 2 → 6, 2 Product Owners &amp; 2 Dev Teams (iOS &amp; Android)</dd></div>
+    </dl>
+  </section>
+
+  <!-- ═══════════════════════════ OVERVIEW ═══════════════════════════ -->
+  <section class="overview overview--card">
+    <!-- The App Store card and the "Featured as App of the Day" badge are two images (cut from app-of-the-day.png)
+         so the badge can arrive on its own, a moment after the card -->
+    <div class="overview__image aotd" data-reveal>
+      <img decoding="async" loading="lazy" src="projects/waitrose/case-study/overview/app-of-the-day-card.webp" alt="Waitrose &amp; Partners featured as App of the Day on the App Store">
+      <img decoding="async" loading="lazy" class="aotd__badge" src="projects/waitrose/case-study/overview/app-of-the-day-badge.png" alt="">
+    </div>
+    <div class="overview__text" data-reveal style="--d:.12s">
+      <p class="eyebrow">Overview</p>
+      <p class="body-text">Waitrose was building its first mobile shopping app. Over several years, I helped shape its core experiences, led the home screen redesign, improved accessibility, and co-led initiatives to increase conversion.</p>
+      <p class="body-text">As the product and team grew, so did the challenge of keeping everything simple.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ AT A GLANCE ═══════════════════════════ -->
+  <section class="outcomes glance">
+    <div class="outcomes__head" data-reveal>
+      <h2 class="h2">At a glance</h2>
+    </div>
+    <div class="stats">
+      <div class="stat" data-reveal>
+        <img class="squiggle squiggle--glance" src="projects/waitrose/case-study/at-a-glance/squiggle.svg" alt="" aria-hidden="true">
+        <p class="stat__num">938k+</p>
+        <p class="stat__desc">mobile users (698k iOS, 240k Android)</p>
+      </div>
+      <div class="stat" data-reveal style="--d:.1s">
+        <p class="stat__num">4.8<img class="glance__star" src="projects/waitrose/case-study/at-a-glance/star.svg" alt=" stars"></p>
+        <p class="stat__desc">iOS App Store rating</p>
+      </div>
+      <div class="stat" data-reveal style="--d:.2s">
+        <p class="stat__num">3 platforms</p>
+        <p class="stat__desc">iPhone, Android and iPad</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="chapters">
+
+    <!-- ═══════════════════════════ 01 · BUILDING FROM ZERO ═══════════════════════════ -->
+    <section class="chapter">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">01 · Building from zero</p>
+          <h2><span>Starting with the</span> <span>people who’d use it</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">We began at Waitrose headquarters with two Product Owners, iOS and Android teams and two designers. Before designing, we studied competitors, gathered the web team’s data and tested key ideas with real customers.</p>
+        </div>
+      </div>
+      <div class="chapter__figure chapter__figure--photos" data-reveal>
+        <img decoding="async" loading="lazy" src="projects/waitrose/case-study/01-research/photos.webp" alt="Research at Waitrose headquarters: a wall of sketches and notes, a 'quiet please, customer research in progress' sign, and a live usability session on screen">
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ 02 · THE APP IN ACTION ═══════════════════════════ -->
+    <section class="chapter chapter--app">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">02 · The app in action</p>
+          <h2><span>Bringing the</span> <span>app to life</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">Across iOS, Android and iPad, we designed key shopping journeys, from product browsing and slot booking to trolley management and order tracking. Real customer feedback helped shape what came next.</p>
+        </div>
+      </div>
+      <!-- Two rows of cards that drift left without stopping, out of step with each other (same as Blym 04).
+           Wide cards are 601×409, narrow ones 424×409. js/project.js copies them so the rows never run out. -->
+      <div class="ticker" data-reveal>
+        <div class="ticker__row">
+          <div class="ticker__track">
+            <figure class="ticker__card ticker__card--wide"><img decoding="async" src="projects/waitrose/case-study/02-app/card-1-1.webp" alt="iPhone: search and Waitrose brands"></figure>
+            <figure class="ticker__card ticker__card--narrow"><img decoding="async" src="projects/waitrose/case-study/02-app/card-1-2.webp" alt="iPhone: Organic shop categories"></figure>
+            <figure class="ticker__card ticker__card--wide"><img decoding="async" src="projects/waitrose/case-study/02-app/card-1-3.webp" alt="iPhone: Bakery product list"></figure>
+            <figure class="ticker__card ticker__card--wide"><img decoding="async" src="projects/waitrose/case-study/02-app/card-1-4.webp" alt="iPad: trolley"></figure>
+          </div>
+        </div>
+        <div class="ticker__row">
+          <div class="ticker__track">
+            <figure class="ticker__card ticker__card--wide"><img decoding="async" src="projects/waitrose/case-study/02-app/card-2-1.webp" alt="iPhone: Fresh vegetables product list"></figure>
+            <figure class="ticker__card ticker__card--narrow"><img decoding="async" src="projects/waitrose/case-study/02-app/card-2-2.webp" alt="iPhone: My orders with a pending order"></figure>
+            <figure class="ticker__card ticker__card--wide"><img decoding="async" src="projects/waitrose/case-study/02-app/card-2-3.webp" alt="iPad: product detail for organic broccoli"></figure>
+            <figure class="ticker__card ticker__card--wide"><img decoding="async" src="projects/waitrose/case-study/02-app/card-2-4.webp" alt="iPhone: product detail for a ripe avocado"></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ 03 · PRODUCT STRATEGY ═══════════════════════════ -->
+    <section class="chapter chapter--wide-gap chapter--strategy">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">03 · Product strategy</p>
+          <h2><span>Finding the friction</span> <span>in conversion</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">I led the homepage redesign using customer research to improve discovery and navigation. Later, alongside a PM, I used behavioural data and workshops to identify conversion barriers, prioritise opportunities, and ship improvements.</p>
+        </div>
+      </div>
+      <!-- Sideways gallery; each panel has a caption (text from Figma) -->
+      <div class="rail" id="waitrose-rail-2" data-reveal>
+        <figure class="rail__item" style="margin:0">
+          <img decoding="async" src="projects/waitrose/case-study/03-strategy/panel-1.webp" alt="Stakeholder review board, persona journey for Anne and a feature matrix by user state">
+          <figcaption class="caption">Mapping user feedback, pain points, and priorities to identify opportunities for improvement.</figcaption>
+        </figure>
+        <figure class="rail__item" style="margin:0">
+          <img decoding="async" src="projects/waitrose/case-study/03-strategy/panel-2.webp" alt="Getting started journey map, home screen information architecture and a pain point statement">
+          <figcaption class="caption">Using behavioural insights and opportunity mapping to uncover conversion barriers and prioritise solutions.</figcaption>
+        </figure>
+        <figure class="rail__item" style="margin:0">
+          <img decoding="async" src="projects/waitrose/case-study/03-strategy/panel-3.webp" alt="Five home screen wireframes for in-store mode">
+          <figcaption class="caption">Exploring wireframes and layouts tailored to different customer needs and shopping stages.</figcaption>
+        </figure>
+      </div>
+      <div class="rail-nav" data-reveal data-hint style="--d:.1s">
+        <button class="rail-nav__btn rail-nav__btn--prev" type="button" aria-controls="waitrose-rail-2" aria-label="Previous image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+        <button class="rail-nav__btn" type="button" aria-controls="waitrose-rail-2" aria-label="Next image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+      </div>
+      <!-- The redesigned home screen: the phone stays still in the middle and the screens either side float gently.
+           Each piece is its own image (from Figma); --x/--y/--w/--h are their Figma positions in px, in a 1508×635 group
+           that shrinks to fit narrower screens so nothing is cut off. -->
+      <div class="screens" data-reveal role="img" aria-label="The redesigned home screen on iPhone, surrounded by promotional cards and home screen variations">
+        <img decoding="async" class="screens__item screens__item--float" src="projects/waitrose/case-study/03-strategy/home-screens/screen-l4.webp" alt="" loading="lazy" style="--x:0; --y:237.68; --w:127.42; --h:234.34; --amp:8; --dur:6.2s; --delay:-1.1s; --in:0.75s;">
+        <img decoding="async" class="screens__item screens__item--float" src="projects/waitrose/case-study/03-strategy/home-screens/screen-l3.webp" alt="" loading="lazy" style="--x:180.68; --y:251.02; --w:149.4; --h:272.49; --amp:10; --dur:7.0s; --delay:-3.4s; --in:0.6s;">
+        <img decoding="async" class="screens__item screens__item--float" src="projects/waitrose/case-study/03-strategy/home-screens/screen-l2.webp" alt="" loading="lazy" style="--x:383.35; --y:182.1; --w:174.13; --h:320.96; --amp:7; --dur:5.6s; --delay:-2.2s; --in:0.45s;">
+        <img decoding="async" class="screens__item screens__item--phone" src="projects/waitrose/case-study/03-strategy/home-screens/phone.webp" alt="" style="--x:523.73; --y:0; --w:475.97; --h:634.62;">
+        <img decoding="async" class="screens__item screens__item--float" src="projects/waitrose/case-study/03-strategy/home-screens/screen-r1.webp" alt="" loading="lazy" style="--x:952.41; --y:141.03; --w:174.13; --h:320.96; --amp:7; --dur:5.9s; --delay:-4.0s; --in:0.45s;">
+        <img decoding="async" class="screens__item screens__item--float" src="projects/waitrose/case-study/03-strategy/home-screens/screen-r2.webp" alt="" loading="lazy" style="--x:1179.14; --y:252.26; --w:149.4; --h:272.49; --amp:10; --dur:6.6s; --delay:-0.6s; --in:0.6s;">
+        <img decoding="async" class="screens__item screens__item--float" src="projects/waitrose/case-study/03-strategy/home-screens/screen-r3.webp" alt="" loading="lazy" style="--x:1381.14; --y:217.05; --w:127.42; --h:234.39; --amp:8; --dur:7.3s; --delay:-2.8s; --in:0.75s;">
+      </div>
+      <p class="caption strategy__note" data-reveal>Working alongside a PM, I co-led improvements across key shopping journeys, from identifying friction to shipping solutions. Google Analytics showed an increase in conversion following these changes.</p>
+    </section>
+
+    <!-- ═══════════════════════════ 04 · ACCESSIBILITY ═══════════════════════════ -->
+    <section class="chapter chapter--a11y">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">04 · Accessibility</p>
+          <h2>Making accessibility essential</h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">As customer feedback and an RNIB audit exposed accessibility barriers, I took ownership of improvements across key shopping flows. I refined contrast, touch targets and Dynamic Type, removed text from images, and documented VoiceOver and TalkBack behaviour.</p>
+        </div>
+      </div>
+      <!-- Two rows of cards that drift left without stopping, out of step with each other (same as chapter 02). -->
+      <div class="ticker" data-reveal>
+        <div class="ticker__row">
+          <div class="ticker__track">
+            <figure class="ticker__card ticker__card--wide"><img decoding="async" src="projects/waitrose/case-study/04-accessibility/card-1-1.webp" alt="iPhone: search and Waitrose brands"></figure>
+            <figure class="ticker__card ticker__card--narrow"><img decoding="async" src="projects/waitrose/case-study/04-accessibility/card-1-2.webp" alt="Before and after: product list with larger touch targets"></figure>
+            <figure class="ticker__card ticker__card--wide"><img decoding="async" src="projects/waitrose/case-study/04-accessibility/card-1-3.webp" alt="Accessibility annotations on an iPhone with VoiceOver labels"></figure>
+            <figure class="ticker__card ticker__card--wide"><img decoding="async" src="projects/waitrose/case-study/04-accessibility/card-1-4.webp" alt="Dynamic Type: the bakery category at five text sizes"></figure>
+          </div>
+        </div>
+        <div class="ticker__row">
+          <div class="ticker__track">
+            <figure class="ticker__card ticker__card--wide"><img decoding="async" src="projects/waitrose/case-study/04-accessibility/card-2-1.webp" alt="Screen reader focus order documented across screens"></figure>
+            <figure class="ticker__card ticker__card--narrow"><img decoding="async" src="projects/waitrose/case-study/04-accessibility/card-2-2.webp" alt="Before and after: text removed from a promotional image"></figure>
+            <figure class="ticker__card ticker__card--wide"><img decoding="async" src="projects/waitrose/case-study/04-accessibility/card-2-3.webp" alt="Colour contrast checks on product screens"></figure>
+            <figure class="ticker__card ticker__card--wide"><img decoding="async" src="projects/waitrose/case-study/04-accessibility/card-2-4.webp" alt="VoiceOver and TalkBack labels for the filter screen"></figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- A moment that stayed with me -->
+      <div class="overview overview--card moment">
+        <div class="overview__image" data-reveal>
+          <img decoding="async" loading="lazy" src="projects/waitrose/case-study/04-accessibility/moment.webp" alt="A Fable accessibility session: a participant using Switch Control on the Waitrose app">
+        </div>
+        <div class="overview__text" data-reveal style="--d:.12s">
+          <p class="eyebrow">A moment that stayed with me 🤍</p>
+          <p class="body-text">I thought I was prepared for accessibility testing. Then, during a Fable session, I watched someone use Switch Control with their chin just to scroll and add a product. I realised how much I had taken for granted.</p>
+          <p class="body-text">More than a usability test, it was a lesson in empathy, a reminder to look beyond my own experience. Accessibility matters not only to people with permanent disabilities, but to anyone facing temporary or situational barriers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ 05 · WAYS OF WORKING ═══════════════════════════ -->
+    <section class="chapter chapter--wide-gap chapter--ways">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">05 · Ways of working</p>
+          <h2><span>Designing how</span> <span>we worked</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">As our design team grew from two to six, the other founding designer and I co-defined feedback sessions, design tickets, onboarding guides, file organisation and visual QA. Accessibility also became part of the team's Definition of Ready and Done.</p>
+        </div>
+      </div>
+      <!-- Sideways gallery -->
+      <div class="rail" id="waitrose-rail-4" data-reveal>
+        <figure class="rail__item" style="margin:0"><img decoding="async" src="projects/waitrose/case-study/05-ways-of-working/panel-1.webp" alt="Team rituals board with a design ticket template, team video call and Figma file structure"></figure>
+        <figure class="rail__item" style="margin:0"><img decoding="async" src="projects/waitrose/case-study/05-ways-of-working/panel-2.webp" alt="Trolley product pod component documentation"></figure>
+      </div>
+      <div class="rail-nav" data-reveal data-hint style="--d:.1s">
+        <button class="rail-nav__btn rail-nav__btn--prev" type="button" aria-controls="waitrose-rail-4" aria-label="Previous image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+        <button class="rail-nav__btn" type="button" aria-controls="waitrose-rail-4" aria-label="Next image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ WHAT STAYED WITH ME ═══════════════════════════ -->
+    <section class="learnings learnings--three" data-reveal>
+      <h2 class="h2">What stayed with me</h2>
+      <div class="learnings__grid">
+        <div class="lesson" data-reveal style="--d:.1s">
+          <img class="squiggle squiggle--number" src="assets/squiggle-number.svg" alt="" aria-hidden="true">
+          <p class="lesson__num">01</p>
+          <p class="lesson__text"><strong>Launch the essentials, then learn.</strong>A first release is a starting point, not the finished product.</p>
+        </div>
+        <div class="lesson" data-reveal style="--d:.2s">
+          <img class="squiggle squiggle--number" src="assets/squiggle-number.svg" alt="" aria-hidden="true">
+          <p class="lesson__num">02</p>
+          <p class="lesson__text"><strong>Accessibility changes how you see design.</strong>Real people reveal barriers that polished screens can hide.</p>
+        </div>
+        <div class="lesson" data-reveal style="--d:.3s">
+          <img class="squiggle squiggle--number" src="assets/squiggle-number.svg" alt="" aria-hidden="true">
+          <p class="lesson__num">03</p>
+          <p class="lesson__text"><strong>Design is teamwork</strong>Clear processes and documentation help quality grow with the product</p>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /chapters -->
+
+  </main>
+</div>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════
+     Shared by every project page: edit its text and links in js/footer.js.
+     "More selected work" comes from projects/case-studies.js, skipping this page. -->
+<footer class="site-footer" data-current="waitrose.html"></footer>
+
+<script src="projects/case-studies.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/project.js"></script>
+<script src="js/nav-roll.js"></script>
+</body>
+</html>

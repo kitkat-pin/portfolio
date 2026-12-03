@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily POS — CAT, Product Designer</title>
+<!-- Pluto Sans, self-hosted in fonts/ -->
+<!-- Favicon: the green "sigh" line (favicon.svg; PNG fallback and iPhone home-screen icon) -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>/* browsers that can't show AVIF/WebP images: fall back to the original PNG, then JPG */
+  addEventListener('error', e => { const i = e.target, m = i.tagName === 'IMG' && (i.getAttribute('src') || '').match(/^(.*)\.(avif|webp|png)$/);
+    if (!m) return; if (m[2] !== 'png') { i.dataset.fb = 'png'; i.src = m[1] + '.png'; } else if (i.dataset.fb === 'png') { i.dataset.fb = 'jpg'; i.src = m[1] + '.jpg'; } }, true);</script>
+<link rel="stylesheet" href="fonts/pluto-sans.css">
+<link rel="stylesheet" href="css/project.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/nav-roll.css">
+<link rel="stylesheet" href="css/daily-pos.css">
+<!-- Mark JS as available before the first paint, so the hero starts hidden and animates in -->
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<!--
+  DAILY POS — case study page
+  ───────────────────────────
+  Every section below is marked with a ═══ banner. Edit the text in place.
+  Page-specific styles live in css/daily-pos.css (shared ones in css/project.css).
+  Images live in projects/daily-pos/case-study/, one folder per section:
+    hero/                    hero.png
+    overview/                overview.png                    (laptop mockup)
+    01-starting-from-zero/   panel-1.png … panel-3.png       (sideways gallery, from Figma)
+    02-onboarding/           squiggle-autofilled.svg, dashes-light.svg, dashes-dark.svg
+                             (the before/after flow itself is HTML: edit the steps below)
+    03-store-performance/    panel-1.png … panel-3.png       (sideways gallery, each with a caption, from Figma)
+    04-ipad/                 ipads.png                       (both iPads + arrow; labels are HTML)
+    05-sales-contests/       panel-1.png … panel-3.png       (sideways gallery, from Figma)
+    06-feedback/             star.svg, stars-5.svg, squiggle-5.svg
+  To swap an image, replace the file and keep its name, or change the src below.
+  data-reveal = fades/slides in on scroll; style="--d:.1s" delays it.
+-->
+
+<!-- Sticky bar: drops in once the header has scrolled away (shared, no need to edit) -->
+<div class="topbar" aria-hidden="true">
+  <a class="brand" href="index.html" aria-label="CAT — home" tabindex="-1">
+    <img class="logo__cat" src="assets/cat.svg" alt=""><img class="logo__a" src="assets/cat-a.svg" alt=""><img class="logo__plus" src="assets/plus.svg" alt="">
+  </a>
+  <nav class="nav" aria-label="Primary (sticky)"><a href="index.html" tabindex="-1">HOME</a><a href="index.html#work" tabindex="-1">WORK</a><a href="about.html" tabindex="-1">ABOUT</a></nav>
+</div>
+
+<div class="wrap">
+
+  <!-- Header: logo + menu -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="CAT — home">
+      <img class="logo__cat" src="assets/cat.svg" alt=""><img class="logo__a" src="assets/cat-a.svg" alt=""><img class="logo__plus" src="assets/plus.svg" alt="">
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="index.html">HOME</a><a href="index.html#work">WORK</a><a href="about.html">ABOUT</a></nav>
+  </header>
+
+  <main>
+
+  <!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+  <section class="hero">
+    <p class="hero__client" data-reveal>Daily POS</p>
+    <h1 class="hero__title" data-reveal style="--d:.08s"><span>From blank file to Shopify POS,</span> <span>at startup speed</span></h1>
+    <ul class="tags" data-reveal style="--d:.16s">
+      <li>2026</li>
+      <li>SHOPIFY APP</li>
+      <li>RETAIL</li>
+    </ul>
+    <div class="hero__image" data-reveal style="--d:.24s">
+      <img fetchpriority="high" src="projects/daily-pos/case-study/hero/hero.webp" alt="Two store staff with an iPad in a boutique, with Daily POS revenue, leader and target charts around them">
+    </div>
+
+    <!-- Project facts -->
+    <dl class="facts" data-reveal>
+      <div><dt class="eyebrow">Role</dt><dd>Lead Product Designer<br>Sole designer</dd></div>
+      <div><dt class="eyebrow">Timeline</dt><dd>Jun 2026 – present</dd></div>
+      <div><dt class="eyebrow">Scope</dt><dd>Brand identity, product design, Polaris design system, iPad POS</dd></div>
+      <div><dt class="eyebrow">Team</dt><dd>CEO, PM, 2 front-end and 2 back-end developers, 2 marketing contractors</dd></div>
+    </dl>
+  </section>
+
+  <!-- ═══════════════════════════ OVERVIEW ═══════════════════════════ -->
+  <section class="overview">
+    <div class="overview__image" data-reveal>
+      <img decoding="async" loading="lazy" src="projects/daily-pos/case-study/overview/overview.webp" alt="Daily POS website on a laptop: A smarter way to run retail stores">
+    </div>
+    <div class="overview__text" data-reveal style="--d:.12s">
+      <p class="eyebrow">Overview</p>
+      <p class="body-text">Daily POS helps retail teams on Shopify set, track and celebrate sales targets, right at the point of sale.</p>
+      <p class="body-text">Starting from a quickly built AI prototype, I focused on refining the UX, shaping the visual identity, and creating a consistent experience across the product.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ AT A GLANCE ═══════════════════════════ -->
+  <section class="outcomes">
+    <div class="outcomes__head" data-reveal>
+      <h2 class="h2">At a glance</h2>
+    </div>
+    <div class="stats">
+      <div class="stat" data-reveal>
+        <img class="squiggle squiggle--outcome" src="assets/squiggle-outcome.svg" alt="" aria-hidden="true">
+        <p class="stat__num">~2 months</p>
+        <p class="stat__desc">from first screens to App Store approval</p>
+      </div>
+      <div class="stat" data-reveal style="--d:.1s">
+        <p class="stat__num">20+ stores</p>
+        <p class="stat__desc">used by retailers from single shops to Shopify Plus brands</p>
+      </div>
+      <div class="stat" data-reveal style="--d:.2s">
+        <p class="stat__num">Daily</p>
+        <p class="stat__desc">some store teams check their targets every day, right at the till</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="chapters">
+
+    <!-- ═══════════════════════════ 01 · STARTING FROM ZERO ═══════════════════════════ -->
+    <section class="chapter chapter--zero">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">01 · Starting from zero</p>
+          <h2><span>From AI draft to</span> <span>designed product</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">We moved fast. Most of the first version was generated with AI so we could test the market early. Once it was live, I documented everything in Figma and iterated on every layout, turning a quick draft into a consistent product.</p>
+        </div>
+      </div>
+      <!-- Sideways gallery: add another <figure class="rail__item"> to add a panel -->
+      <div class="rail" id="dailypos-rail-1" data-reveal>
+        <figure class="rail__item rail__item--narrow" style="margin:0"><img decoding="async" src="projects/daily-pos/case-study/01-starting-from-zero/panel-1.webp" alt="Daily POS brand: logo, colour palette and Polaris components"></figure>
+        <figure class="rail__item" style="margin:0"><img decoding="async" src="projects/daily-pos/case-study/01-starting-from-zero/panel-2.webp" alt="The AI-generated first version next to the redesigned Performance page in Shopify admin"></figure>
+        <figure class="rail__item" style="margin:0"><img decoding="async" src="projects/daily-pos/case-study/01-starting-from-zero/panel-3.webp" alt="Every flow documented in Figma: onboarding, store performance, goals settings, locations and sales contests"></figure>
+      </div>
+      <div class="rail-nav" data-reveal data-hint style="--d:.1s">
+        <button class="rail-nav__btn rail-nav__btn--prev" type="button" aria-controls="dailypos-rail-1" aria-label="Previous image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+        <button class="rail-nav__btn" type="button" aria-controls="dailypos-rail-1" aria-label="Next image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ 02 · THE FIRST POINT OF FRICTION ═══════════════════════════ -->
+    <section class="chapter chapter--friction">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">02 · The first point of friction</p>
+          <h2><span>When onboarding gets</span> <span>in the way</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">Too many steps, manual settings, and interruptions made onboarding harder than needed. I redesigned it to help merchants get started faster.</p>
+        </div>
+      </div>
+
+      <!-- Before / after onboarding flow. Each <div role="listitem" class="step"> is one step. -->
+      <div class="flow" data-reveal>
+        <div class="flow__card flow__card--before">
+          <div class="flow__head"><span class="badge">BEFORE</span><p>5 steps · 2 interruptions · limited value on arrival</p></div>
+          <div class="flow__track" role="list">
+            <span class="flow__line" aria-hidden="true"></span>
+            <img class="flow__dashes" src="projects/daily-pos/case-study/02-onboarding/dashes-light.svg" alt="" aria-hidden="true">
+            <div role="listitem" class="step">
+              <span class="step__dot"></span>
+              <div class="step__text"><p class="step__label">STEP 1</p><p class="step__title">Preferences &amp; currency</p><p class="step__desc">Filled in manually</p></div>
+            </div>
+            <div role="listitem" class="step">
+              <span class="step__dot step__dot--warn"></span>
+              <div class="step__text"><p class="step__label">STEP 2</p><p class="step__title">Enable locations</p><p class="step__warn">↓ leaves onboarding · ↑ comes back</p></div>
+              <span class="step__stem" aria-hidden="true"></span>
+              <span class="step__exit">Locations page</span>
+            </div>
+            <div role="listitem" class="step">
+              <span class="step__dot step__dot--warn"></span>
+              <div class="step__text"><p class="step__label">STEP 3</p><p class="step__title">Configure goals</p><p class="step__warn">↓ leaves onboarding · ↑ comes back</p></div>
+              <span class="step__stem" aria-hidden="true"></span>
+              <span class="step__exit">Goals page</span>
+            </div>
+            <div role="listitem" class="step">
+              <span class="step__dot"></span>
+              <div class="step__text"><p class="step__label">STEP 4</p><p class="step__title">Contact details</p><p class="step__desc">Required — Shopify doesn't<br> share them</p></div>
+            </div>
+            <div role="listitem" class="step">
+              <span class="step__dot"></span>
+              <div class="step__text"><p class="step__label">STEP 5</p><p class="step__title">POS info</p><p class="step__desc">How to add the iPad extension</p></div>
+            </div>
+            <div role="listitem" class="step step--landing">
+              <span class="step__dot step__dot--end"></span>
+              <div class="step__text"><p class="step__label">LANDING</p><p class="step__title">Limited value</p><p class="step__desc">Rushed setup, often with inaccurate data</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow__card flow__card--after">
+          <div class="flow__head"><span class="badge badge--green">AFTER</span><p>3 steps · uninterrupted flow · ready to get started</p></div>
+          <div class="flow__track" role="list">
+            <span class="flow__line" aria-hidden="true"></span>
+            <img class="flow__dashes" src="projects/daily-pos/case-study/02-onboarding/dashes-dark.svg" alt="" aria-hidden="true">
+            <div role="listitem" class="step">
+              <span class="step__dot step__dot--done"></span>
+              <div class="step__text"><p class="step__label">STEP 1</p><p class="step__title step__title--bold">Preferences &amp; contact</p><p class="step__desc">Pre-filled defaults, editable anytime</p></div>
+            </div>
+            <div role="listitem" class="step">
+              <span class="step__dot step__dot--done"></span>
+              <div class="step__text"><p class="step__label">STEP 2</p><p class="step__title">Your stores</p><p class="step__desc">Select and add locations in place</p></div>
+            </div>
+            <div role="listitem" class="step">
+              <span class="step__dot step__dot--now"></span>
+              <div class="step__text"><p class="step__label">STEP 3</p><p class="step__title">Growth target</p><p class="step__desc">Set growth targets for each store</p></div>
+            </div>
+            <div role="listitem" class="step step--landing">
+              <span class="step__dot step__dot--next"></span>
+              <div class="step__text"><p class="step__label">LANDING</p><p class="step__title step__title--bold">Ready to get started</p><p class="step__desc">iPad set-up guide + sales history import status</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat" data-reveal>
+          <img class="squiggle squiggle--stat" src="assets/squiggle-stat.svg" alt="" aria-hidden="true">
+          <p class="stat__num">5 → 3</p>
+          <p class="stat__desc">steps in onboarding, with pricing and a free trial shown upfront, so no surprises</p>
+        </div>
+        <div class="stat" data-reveal style="--d:.1s">
+          <img class="squiggle squiggle--stat" src="assets/squiggle-stat.svg" alt="" aria-hidden="true">
+          <p class="stat__num">2 → 0</p>
+          <p class="stat__desc">merchants no longer leave onboarding to set up stores and goals, it all happens here</p>
+        </div>
+        <div class="stat" data-reveal style="--d:.2s">
+          <p class="stat__num stat__num--sm">Manual → <span class="stat__mark"><img class="squiggle squiggle--autofilled" src="projects/daily-pos/case-study/02-onboarding/squiggle-autofilled.svg" alt="" aria-hidden="true"><span>Autofilled</span></span></p>
+          <p class="stat__desc">fields prefilled from Shopify data, so merchants only review, edit and move on</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ 03 · STORE PERFORMANCE ═══════════════════════════ -->
+    <section class="chapter chapter--wide-gap chapter--performance">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">03 · Store performance</p>
+          <h2><span>Making store</span> <span>performance clear</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">Most retailers still set targets in a spreadsheet. Store performance compares every store to its target in real time, without opening a single Shopify report.</p>
+        </div>
+      </div>
+      <!-- Sideways gallery with a caption under each panel -->
+      <div class="rail" id="dailypos-rail-2" data-reveal>
+        <figure class="rail__item" style="margin:0">
+          <img decoding="async" src="projects/daily-pos/case-study/03-store-performance/panel-1.webp" alt="Stores performance page with a cumulative pace vs target chart">
+          <figcaption class="body-text">Bringing sales, targets, key metrics, and forecasts together to help retailers understand performance at a glance.</figcaption>
+        </figure>
+        <figure class="rail__item" style="margin:0">
+          <img decoding="async" src="projects/daily-pos/case-study/03-store-performance/panel-2.webp" alt="Stores performance on the free plan, with advanced analytics behind an Upgrade to Pro prompt">
+          <figcaption class="body-text">Keeping essential performance data accessible while clearly communicating the value of advanced metrics available with Pro.</figcaption>
+        </figure>
+        <figure class="rail__item" style="margin:0">
+          <img decoding="async" src="projects/daily-pos/case-study/03-store-performance/panel-3.webp" alt="Store details for Daily POS Bordeaux: actual vs target by day, and cumulative pace and projection">
+          <figcaption class="body-text">Breaking down daily sales, targets, and projections to help retailers understand their progress throughout the week.</figcaption>
+        </figure>
+      </div>
+      <div class="rail-nav" data-reveal data-hint style="--d:.1s">
+        <button class="rail-nav__btn rail-nav__btn--prev" type="button" aria-controls="dailypos-rail-2" aria-label="Previous image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+        <button class="rail-nav__btn" type="button" aria-controls="dailypos-rail-2" aria-label="Next image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ 04 · DESIGNING FOR IPAD ═══════════════════════════ -->
+    <section class="chapter chapter--wide-gap chapter--ipad">
+      <div class="chapter__text">
+        <div class="chapter__title chapter__title--bold" data-reveal>
+          <p class="eyebrow">04 · Designing for iPad</p>
+          <h2><span>Designing like</span> <span>it's 1999</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">Shopify POS offered almost no visual customization. Limited fonts and colors, no cards, backgrounds, custom buttons, or even vertical dividers.<br>I had to design within those constraints (and cry a little inside).</p>
+        </div>
+      </div>
+      <!-- Both iPads and the arrow are one image; the two labels are text -->
+      <div class="ipads" data-reveal>
+        <img decoding="async" loading="lazy" src="projects/daily-pos/case-study/04-ipad/ipads.webp" alt="The iPad dashboard we envisioned, with cards and a gauge, next to the flatter version Shopify POS allowed">
+        <span class="badge ipads__label--envisioned">WHAT WE ENVISIONED</span>
+        <span class="badge ipads__label--allowed">WHAT SHOPIFY ALLOWED 🤡</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ 05 · SALES CONTESTS ═══════════════════════════ -->
+    <section class="chapter chapter--wide-gap chapter--contests">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">05 · Sales contests</p>
+          <h2><span>Turning sales goals into</span> <span>motivation</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">Merchants kept asking for a way to motivate their teams. Those conversations became sales contests: set up in the back office, followed live on the iPad.</p>
+        </div>
+      </div>
+      <!-- Sideways gallery (the first panel has no caption in the design) -->
+      <div class="rail" id="dailypos-rail-3" data-reveal>
+        <figure class="rail__item" style="margin:0">
+          <img decoding="async" src="projects/daily-pos/case-study/05-sales-contests/panel-1.webp" alt="Sales contests intro: top performing stores, +28% average sales lift, celebrate success">
+        </figure>
+        <figure class="rail__item" style="margin:0">
+          <img decoding="async" src="projects/daily-pos/case-study/05-sales-contests/panel-2.webp" alt="Create a sales contest form with a list of performance metrics to pick from">
+          <figcaption class="body-text">Simplifying contest creation by guiding merchants through performance metrics, winning conditions, and rewards.</figcaption>
+        </figure>
+        <figure class="rail__item" style="margin:0">
+          <img decoding="async" src="projects/daily-pos/case-study/05-sales-contests/panel-3.webp" alt="Sales contest leaderboard: total revenue, current leader, days left, and each store's rank, revenue and gap to the leader">
+          <figcaption class="body-text">Making rankings and results easy to follow, showing each store's performance, position, and gap to the leader.</figcaption>
+        </figure>
+      </div>
+      <div class="rail-nav" data-reveal data-hint style="--d:.1s">
+        <button class="rail-nav__btn rail-nav__btn--prev" type="button" aria-controls="dailypos-rail-3" aria-label="Previous image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+        <button class="rail-nav__btn" type="button" aria-controls="dailypos-rail-3" aria-label="Next image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ EARLY MERCHANT FEEDBACK ═══════════════════════════ -->
+    <section class="feedback">
+      <h2 class="h2" data-reveal>Early merchant feedback</h2>
+      <div class="stats">
+        <div class="stat" data-reveal>
+          <img class="squiggle squiggle--rating" src="projects/daily-pos/case-study/06-feedback/squiggle-5.svg" alt="" aria-hidden="true">
+          <p class="stat__num" aria-label="5 stars">5<img class="stat__star" src="projects/daily-pos/case-study/06-feedback/star.svg" alt=""></p>
+          <p class="stat__desc">rating on the Shopify App Store,<br>from every review so far</p>
+        </div>
+        <figure class="stat quote" data-reveal style="--d:.1s; margin:0">
+          <img class="quote__stars" src="projects/daily-pos/case-study/06-feedback/stars-5.svg" alt="5 out of 5 stars">
+          <blockquote class="quote__text" style="margin:0">“A great tool for managing a network of stores.”</blockquote>
+          <figcaption class="quote__who">Céladon Paris</figcaption>
+        </figure>
+        <figure class="stat quote" data-reveal style="--d:.2s; margin:0">
+          <img class="quote__stars" src="projects/daily-pos/case-study/06-feedback/stars-5.svg" alt="5 out of 5 stars">
+          <blockquote class="quote__text" style="margin:0">“It helps us focus on in-store sales separately from online sales.”</blockquote>
+          <figcaption class="quote__who">Nativus</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ WHAT STAYED WITH ME ═══════════════════════════ -->
+    <section class="learnings" data-reveal>
+      <h2 class="h2">What stayed with me</h2>
+      <div class="learnings__grid learnings__grid--3">
+        <div class="lesson" data-reveal style="--d:.1s">
+          <img class="squiggle squiggle--number" src="assets/squiggle-number.svg" alt="" aria-hidden="true">
+          <p class="lesson__num">01</p>
+          <p class="lesson__text"><strong>Speed and quality can coexist.</strong>AI helped us move from idea to market quickly. The real challenge was knowing what to refine, what to prioritise, and when good enough was enough.</p>
+        </div>
+        <div class="lesson" data-reveal style="--d:.2s">
+          <img class="squiggle squiggle--number" src="assets/squiggle-number.svg" alt="" aria-hidden="true">
+          <p class="lesson__num">02</p>
+          <p class="lesson__text"><strong>Constraints push creativity further.</strong>Working within Shopify POS limitations reinforced that good UX isn't about visual freedom. It's about making the right information clear with the tools you have.</p>
+        </div>
+        <div class="lesson" data-reveal style="--d:.3s">
+          <img class="squiggle squiggle--number" src="assets/squiggle-number.svg" alt="" aria-hidden="true">
+          <p class="lesson__num">03</p>
+          <p class="lesson__text"><strong>One product, different needs.</strong>Retail managers need control and detailed insights, while store teams need instant clarity. Designing for both meant adapting the experience without losing consistency.</p>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /chapters -->
+
+  </main>
+</div>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════
+     Shared by every project page: edit its text and links in js/footer.js.
+     "More selected work" comes from projects/case-studies.js, skipping this page. -->
+<footer class="site-footer" data-current="daily-pos.html"></footer>
+
+<script src="projects/case-studies.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/project.js"></script>
+<script src="js/nav-roll.js"></script>
+</body>
+</html>

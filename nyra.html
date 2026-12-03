@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYRA Bets — CAT, Product Designer</title>
+<!-- Pluto Sans, self-hosted in fonts/ -->
+<!-- Favicon: the green "sigh" line (favicon.svg; PNG fallback and iPhone home-screen icon) -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>/* browsers that can't show AVIF/WebP images: fall back to the original PNG, then JPG */
+  addEventListener('error', e => { const i = e.target, m = i.tagName === 'IMG' && (i.getAttribute('src') || '').match(/^(.*)\.(avif|webp|png)$/);
+    if (!m) return; if (m[2] !== 'png') { i.dataset.fb = 'png'; i.src = m[1] + '.png'; } else if (i.dataset.fb === 'png') { i.dataset.fb = 'jpg'; i.src = m[1] + '.jpg'; } }, true);</script>
+<link rel="stylesheet" href="fonts/pluto-sans.css">
+<link rel="stylesheet" href="css/project.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/nav-roll.css">
+<link rel="stylesheet" href="css/nyra.css">
+<!-- Mark JS as available before the first paint, so the hero starts hidden and animates in -->
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="page-nyra">
+<!--
+  NYRA BETS — case study page
+  ───────────────────────────
+  Every section below is marked with a ═══ banner. Edit the text in place.
+  Images live in projects/nyra/case-study/, one folder per section:
+    hero/               hero.png
+    overview/           overview.png
+    challenge/          squiggle.svg                      (lime underline under "$385.7M")
+    01-learning-curve/  racing-guide.png
+    02-race-card/       race-card-screens.png, anatomy.png (the legend next to it is real text)
+    03-betslip/         betslip.png, betslip-states.png   (betslip-states = sideways gallery, one wide image)
+    04-insights/        insights.png
+    05-teamwork/        diamond.svg, iterate-loop.svg     (the flow diagram itself is HTML text)
+  To swap an image, replace the file and keep its name, or change the src below.
+  Page-specific styles: css/nyra.css.
+  data-reveal = fades/slides in on scroll; style="--d:.1s" delays it.
+-->
+
+<!-- Sticky bar: drops in once the header has scrolled away (shared, no need to edit) -->
+<div class="topbar" aria-hidden="true">
+  <a class="brand" href="index.html" aria-label="CAT — home" tabindex="-1">
+    <img class="logo__cat" src="assets/cat.svg" alt=""><img class="logo__a" src="assets/cat-a.svg" alt=""><img class="logo__plus" src="assets/plus.svg" alt="">
+  </a>
+  <nav class="nav" aria-label="Primary (sticky)"><a href="index.html" tabindex="-1">HOME</a><a href="index.html#work" tabindex="-1">WORK</a><a href="about.html" tabindex="-1">ABOUT</a></nav>
+</div>
+
+<div class="wrap">
+
+  <!-- Header: logo + menu -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="CAT — home">
+      <img class="logo__cat" src="assets/cat.svg" alt=""><img class="logo__a" src="assets/cat-a.svg" alt=""><img class="logo__plus" src="assets/plus.svg" alt="">
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="index.html">HOME</a><a href="index.html#work">WORK</a><a href="about.html">ABOUT</a></nav>
+  </header>
+
+  <main>
+
+  <!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+  <section class="hero">
+    <p class="hero__client" data-reveal>NYRA Bets</p>
+    <h1 class="hero__title" data-reveal style="--d:.08s"><span>Decoding horse racing</span> <span>to design a simpler experience</span></h1>
+    <ul class="tags" data-reveal style="--d:.16s">
+      <li>2025</li>
+      <li>MOBILE APP</li>
+      <li>HORSE RACING</li>
+    </ul>
+    <div class="hero__image" data-reveal style="--d:.24s">
+      <img fetchpriority="high" src="projects/nyra/case-study/hero/hero.webp" alt="NYRA Bets race card on a phone, in front of a racetrack">
+    </div>
+
+    <!-- Project facts -->
+    <dl class="facts" data-reveal>
+      <div><dt class="eyebrow">Role</dt><dd>Senior Product Designer<br>(Part of a 4-designer team)</dd></div>
+      <div><dt class="eyebrow">Timeline</dt><dd>Mar 2025 – Jun 2025</dd></div>
+      <div><dt class="eyebrow">Scope</dt><dd>Mobile product design, UX flows, prototyping, design system</dd></div>
+      <div><dt class="eyebrow">Team</dt><dd>4 designers, PM, NYRA stakeholders, external developers</dd></div>
+    </dl>
+  </section>
+
+  <!-- ═══════════════════════════ OVERVIEW ═══════════════════════════ -->
+  <section class="overview">
+    <div class="overview__image" data-reveal>
+      <img decoding="async" loading="lazy" src="projects/nyra/case-study/overview/overview.webp" alt="NYRA Bets brand image: a jockey riding a racehorse">
+    </div>
+    <div class="overview__text" data-reveal style="--d:.12s">
+      <p class="eyebrow">Overview</p>
+      <p class="body-text">NYRA Bets is one of the major horse racing betting platforms in the US, serving both newcomers and experienced bettors.</p>
+      <p class="body-text">Working with a team of four designers, I helped redesign key mobile experiences, from race cards and handicapping to the betslip. The challenge was understanding an unfamiliar, complex domain before making it easier to navigate.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ THE CHALLENGE ═══════════════════════════ -->
+  <section class="outcomes challenge">
+    <div class="outcomes__head" data-reveal>
+      <h2 class="h2">The challenge</h2>
+    </div>
+    <div class="stats">
+      <div class="stat" data-reveal>
+        <img class="squiggle squiggle--challenge" src="projects/nyra/case-study/challenge/squiggle.svg" alt="" aria-hidden="true">
+        <p class="stat__num">$385.7M</p>
+        <p class="stat__desc">NYRA Bets' reported wagering volume in 2025. At this scale, even small UX mistakes carry serious risks.</p>
+      </div>
+      <div class="stat" data-reveal style="--d:.1s">
+        <p class="stat__num">From zero</p>
+        <p class="stat__desc">Learning racing terminology, handicapping, odds, and betting logic from scratch</p>
+      </div>
+      <div class="stat" data-reveal style="--d:.2s">
+        <p class="stat__num">Data density</p>
+        <p class="stat__desc">Fitting complex racing data into limited mobile space without compromising usability</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="chapters">
+
+    <!-- ═══════════════════════════ 01 · THE LEARNING CURVE ═══════════════════════════ -->
+    <section class="chapter chapter--learning">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">01 · The learning curve</p>
+          <h2><span>Learning the language</span> <span>of racing</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">I'll be honest, I felt completely lost when I joined the project. I'd never watched a horse race in my life and suddenly I was surrounded by odds, pools, handicapping, and endless rules. I had a lot to learn, and fast.</p>
+        </div>
+      </div>
+      <div class="chapter__figure" data-reveal>
+        <img decoding="async" loading="lazy" src="projects/nyra/case-study/01-learning-curve/racing-guide.webp" alt="Racing study notes: an annotated horse and jockey, a racing calendar, and a glossary of bet types">
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ 02 · THE RACE CARD ═══════════════════════════ -->
+    <section class="chapter chapter--race-card">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">02 · The race card</p>
+          <h2><span>Making race data</span> <span>easier to read</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">Race cards had to handle different scenarios, from favorites and changing odds to coupled entries and scratched horses. I designed compact and expanded views to balance quick comparisons with detailed racing information.</p>
+        </div>
+      </div>
+      <div class="chapter__figure chapter__figure--plain" data-reveal>
+        <img decoding="async" loading="lazy" src="projects/nyra/case-study/02-race-card/race-card-screens.webp" alt="Three race card screens: the compact list, exotic bet selection, and an expanded horse with stats and replays">
+      </div>
+      <!-- Horse card anatomy: the diagram is an image, the numbered legend is text -->
+      <div class="anatomy">
+        <div class="anatomy__stage" data-reveal>
+          <img decoding="async" loading="lazy" src="projects/nyra/case-study/02-race-card/anatomy.webp" alt="Horse card with seven numbered parts">
+        </div>
+        <div class="anatomy__parts" data-reveal style="--d:.12s">
+          <ol class="parts">
+            <li><span class="parts__num">1</span>Saddlecloth number</li>
+            <li><span class="parts__num">2</span>Horse name</li>
+            <li><span class="parts__num">3</span>Expand chevron</li>
+            <li><span class="parts__num">4</span>Jockey prefix</li>
+            <li><span class="parts__num">5</span>Jockey name</li>
+            <li><span class="parts__num">6</span>Trainer prefix</li>
+            <li><span class="parts__num">7</span>Trainer name</li>
+          </ol>
+          <p class="parts__tag parts__tag--strong">Trainer &amp; Jockey names:</p>
+          <p class="parts__tag">Truncate first name if needed</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ 03 · THE CORE INTERACTION ═══════════════════════════ -->
+    <section class="chapter chapter--wide-gap chapter--betslip">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">03 · The core interaction</p>
+          <h2><span>Rethinking the betslip</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">The betslip was one of the most critical interactions in the app. I explored different approaches through prototypes, working closely with the team and stakeholders to refine the betting experience.</p>
+        </div>
+      </div>
+      <div class="chapter__figure chapter__figure--plain" data-reveal>
+        <img decoding="async" loading="lazy" src="projects/nyra/case-study/03-betslip/betslip.webp" alt="Race card with the betslip open, surrounded by betslip variants: Win Place Show, Win, Pick 9 and SH5">
+      </div>
+      <div class="stats stats--points">
+        <div class="stat" data-reveal>
+          <p class="stat__title">Keep it in context</p>
+          <p class="stat__desc">The betslip stays close to the race, so users can build and review their bet without losing track.</p>
+        </div>
+        <div class="stat" data-reveal style="--d:.1s">
+          <p class="stat__title">Handle different bets</p>
+          <p class="stat__desc">A flexible layout works across bet types, from simple bets to more complex scenarios like Pick 9.</p>
+        </div>
+        <div class="stat" data-reveal style="--d:.2s">
+          <p class="stat__title">Build confidence</p>
+          <p class="stat__desc">Clear details, payout information and consistent actions help users place their bet with confidence.</p>
+        </div>
+      </div>
+      <!-- Sideways gallery: one wide image of every betslip state (drag or scroll sideways) -->
+      <div class="rail rail--states" id="nyra-rail-1" data-reveal>
+        <figure class="rail__item" style="margin:0"><img decoding="async" src="projects/nyra/case-study/03-betslip/betslip-states.png" alt="Betslip states side by side: Win, two horses, minimum resolution, Win Place Show, SH5, Pick 9, coupled entry, California rule and tablet"></figure>
+      </div>
+      <div class="rail-nav" data-reveal data-hint style="--d:.1s">
+        <button class="rail-nav__btn rail-nav__btn--prev" type="button" aria-controls="nyra-rail-1" aria-label="Previous image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+        <button class="rail-nav__btn" type="button" aria-controls="nyra-rail-1" aria-label="Next image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+      </div>
+      <p class="chapter__caption body-text" data-reveal>I designed a consistent betslip that adapts to different bet types and states, from single selections to multi-race bets.</p>
+    </section>
+
+    <!-- ═══════════════════════════ 04 · BEYOND THE RACE CARD ═══════════════════════════ -->
+    <section class="chapter chapter--wide-gap chapter--insights">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">04 · Beyond the race card</p>
+          <h2><span>Designing for</span> <span>deeper insights</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">Beyond the race card, I worked on handicapping tools, betting pools, and race settings, making specialised information and complex actions easier to explore on mobile.</p>
+        </div>
+      </div>
+      <div class="chapter__figure" data-reveal>
+        <img decoding="async" loading="lazy" src="projects/nyra/case-study/04-insights/insights.webp" alt="Grid of phone screens: race card sorting, handicapping, probables and pools, race list and race card settings">
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ 05 · WORKING AS A TEAM ═══════════════════════════ -->
+    <section class="chapter chapter--wide-gap chapter--team">
+      <div class="chapter__text">
+        <div class="chapter__title" data-reveal>
+          <p class="eyebrow">05 · Working as a team</p>
+          <h2><span>Four designers,</span> <span>one experience</span></h2>
+        </div>
+        <div class="chapter__intro" data-reveal style="--d:.12s">
+          <p class="body-text">Each designer owned different areas of the app but we aligned through weekly reviews and stakeholder presentations. I also contributed to the design system and detailed documentation for an external development team.</p>
+        </div>
+      </div>
+      <!-- Team process diagram (all text, edit in place). --w = card width in Figma px -->
+      <div class="flow-panel" data-reveal>
+        <div class="flow">
+          <ol class="flow__steps">
+            <li class="step" style="--w:216.6">
+              <p class="step__num">01</p>
+              <p class="step__label">Own</p>
+              <p class="step__title">Each designer owns a part of the app</p>
+              <ul class="owners">
+                <li class="owner owner--me"><span class="owner__badge">ME</span>Racecard, Betslip, Race selector, Pools, Handicapping module and Design system</li>
+                <li class="owner"><span class="owner__badge">D2</span>Area 2</li>
+                <li class="owner"><span class="owner__badge">D3</span>Area 3</li>
+                <li class="owner"><span class="owner__badge">D4</span>Area 4</li>
+              </ul>
+              <p class="step__note">Clear ownership, so every area had one person accountable for it.</p>
+            </li>
+            <li class="flow__arrow" aria-hidden="true">→</li>
+            <li class="step step--share" style="--w:188.4">
+              <p class="step__num">02</p>
+              <p class="step__label">Share</p>
+              <p class="step__title">Sharing meetings</p>
+              <p class="step__sub">Who</p>
+              <p class="chips"><span>4 designers</span><span>PO</span><span>PM</span></p>
+              <p class="step__sub">What</p>
+              <p class="step__item">Discuss every idea</p>
+              <p class="step__item">Challenge each other</p>
+              <p class="step__item">Validate together</p>
+              <p class="step__note">Four areas, one product: these sessions kept the whole app consistent.</p>
+            </li>
+            <li class="flow__arrow" aria-hidden="true">→</li>
+            <li class="step" style="--w:188.4">
+              <p class="step__num">03</p>
+              <p class="step__label">Present</p>
+              <p class="step__title">Stakeholder review</p>
+              <div class="decision"><img src="projects/nyra/case-study/05-teamwork/diamond.svg" alt="" aria-hidden="true"><span>Approved?</span></div>
+              <p class="outcome"><span class="pill-yes">Yes</span>On to documentation</p>
+              <p class="outcome"><span class="pill-no">Not yet</span>Back to the designers</p>
+            </li>
+            <li class="flow__arrow" aria-hidden="true">→</li>
+            <li class="step step--dark" style="--w:254.4">
+              <p class="step__num">04</p>
+              <p class="step__label">Document</p>
+              <p class="step__title">Documentation for external developers</p>
+              <ul class="doclist">
+                <li>User flows and edge cases</li>
+                <li>Component anatomy and states</li>
+                <li>Spacing, sizes and tokens</li>
+                <li>Interactions and behaviour</li>
+                <li>Content rules, like truncation</li>
+              </ul>
+              <p class="step__callout">The developers were external, so the documentation had to answer every question before it was asked.</p>
+            </li>
+            <li class="flow__arrow" aria-hidden="true">→</li>
+            <li class="step" style="--w:160.2">
+              <p class="step__num">05</p>
+              <p class="step__label">Hand off</p>
+              <p class="step__title">External developers build</p>
+              <p class="step__note">With external developers, every detail had to be clear before handoff.</p>
+            </li>
+          </ol>
+          <img class="flow__loop" src="projects/nyra/case-study/05-teamwork/iterate-loop.svg" alt="" aria-hidden="true">
+          <p class="flow__loop-label">Not approved yet: iterate and present again</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ WHAT STAYED WITH ME ═══════════════════════════ -->
+    <section class="learnings" data-reveal>
+      <h2 class="h2">What stayed with me</h2>
+      <div class="learnings__grid">
+        <div class="lesson" data-reveal style="--d:.1s">
+          <img class="squiggle squiggle--number" src="assets/squiggle-number.svg" alt="" aria-hidden="true">
+          <p class="lesson__num">01</p>
+          <p class="lesson__text"><strong>Understand before you simplify</strong>You can't design a meaningful experience without understanding the world behind it. Learning the domain was essential to making better design decisions.</p>
+        </div>
+        <div class="lesson" data-reveal style="--d:.2s">
+          <img class="squiggle squiggle--number" src="assets/squiggle-number.svg" alt="" aria-hidden="true">
+          <p class="lesson__num">02</p>
+          <p class="lesson__text"><strong>Clarity doesn’t mean less information</strong>Experienced users need depth, while newcomers need guidance. The challenge is finding ways to support both without overwhelming either.</p>
+        </div>
+        <div class="lesson" data-reveal style="--d:.3s">
+          <img class="squiggle squiggle--number" src="assets/squiggle-number.svg" alt="" aria-hidden="true">
+          <p class="lesson__num">03</p>
+          <p class="lesson__text"><strong>Good design is a shared effort</strong>Working with other designers and external developers reinforced the value of constant alignment, constructive feedback, and clear documentation.</p>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /chapters -->
+
+  </main>
+</div>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════
+     Shared by every project page: edit its text and links in js/footer.js.
+     "More selected work" comes from projects/case-studies.js, skipping this page. -->
+<footer class="site-footer" data-current="nyra.html"></footer>
+
+<script src="projects/case-studies.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/project.js"></script>
+<script src="js/nav-roll.js"></script>
+</body>
+</html>

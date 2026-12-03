@@ -1,0 +1,25 @@
+<svg width="129" height="129" viewBox="0 0 129 129" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-26.1796" y="-26.1796" width="180.639" height="180.639"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(13.09px);clip-path:url(#bgblur_0_373_130259_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter0_i_373_130259)" data-figma-bg-blur-radius="26.1796">
+<circle cx="64.14" cy="64.1401" r="62.831" fill="black" fill-opacity="0.33"/>
+<circle cx="64.14" cy="64.1401" r="63.4855" stroke-width="1.30898" stroke="url(#paint0_linear_373_130259)" stroke-opacity="0.2"/>
+</g>
+<path d="M47.1234 44.5063C47.1236 41.4844 50.3942 39.5953 53.012 41.105L87.0423 60.7329C89.6619 62.2441 89.6618 66.0255 87.0423 67.5366L53.012 87.1646C50.3942 88.6743 47.1236 86.7851 47.1234 83.7632V44.5063Z" fill="white"/>
+<defs>
+<filter id="filter0_i_373_130259" x="-26.1796" y="-26.1796" width="180.639" height="180.639" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="1.9117" operator="dilate" in="SourceAlpha" result="effect1_innerShadow_373_130259"/>
+<feOffset dx="-0.955852" dy="0.955852"/>
+<feGaussianBlur stdDeviation="0.477926"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.35 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_373_130259"/>
+</filter>
+<clipPath id="bgblur_0_373_130259_clip_path" transform="translate(26.1796 26.1796)"><circle cx="64.14" cy="64.1401" r="62.831"/>
+</clipPath><linearGradient id="paint0_linear_373_130259" x1="112.277" y1="9.92302" x2="64.14" y2="126.971" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
