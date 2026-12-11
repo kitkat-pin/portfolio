@@ -41,12 +41,13 @@
 .footer-contact__buttons { margin-top: calc(25 * var(--p)); display: flex; gap: calc(12 * var(--p)); }
 .pill {
   display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap;
-  padding: calc(14 * var(--p) - 1.5px) calc(22 * var(--p) - 1.5px); border: 1.5px solid #5b5e66;
+  /* 0.5px more on top than bottom: Pluto Sans sits a little high in its line, this centres the capitals */
+  padding: calc(14.5 * var(--p) - 1.5px) calc(22 * var(--p) - 1.5px) calc(13.5 * var(--p) - 1.5px); border: 1.5px solid #5b5e66;
   font-weight: 500; font-size: calc(14 * var(--p)); line-height: calc(17 * var(--p)); color: #fff;
   transition: background .25s ease, color .25s ease, border-color .25s ease;
 }
 .pill:hover { background: #fff; color: #222326; border-color: #fff; }
-.pill--primary { background: #c9fa75; border-color: #c9fa75; color: #222326; padding: calc(14 * var(--p)) calc(22 * var(--p)); border: 0; }
+.pill--primary { background: #c9fa75; border-color: #c9fa75; color: #222326; padding: calc(14.5 * var(--p)) calc(22 * var(--p)) calc(13.5 * var(--p)); border: 0; }
 .pill--primary:hover { background: #bbf15c; }
 
 .footer-bar {

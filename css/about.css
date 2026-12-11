@@ -40,7 +40,8 @@
 .about-hero__buttons { display: flex; gap: calc(12 * var(--p)); margin-top: calc(33.5 * var(--p)); }
 .btn {
   display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap;
-  padding: calc(14 * var(--p) - 1.5px) calc(22 * var(--p) - 1.5px); border: 1.5px solid transparent;
+  /* 0.5px more on top than bottom: Pluto Sans sits a little high in its line, this centres the capitals */
+  padding: calc(14.5 * var(--p) - 1.5px) calc(22 * var(--p) - 1.5px) calc(13.5 * var(--p) - 1.5px); border: 1.5px solid transparent;
   font-weight: 500; font-size: calc(14 * var(--p)); line-height: calc(17 * var(--p));
   transition: background-color .25s ease, color .25s ease, border-color .25s ease;
 }
@@ -264,7 +265,7 @@
   .about-hero__title > span { display: inline; }
   .about-hero__lede { width: auto; font-size: 16px; line-height: 26px; }
   .about-hero__buttons { flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-  .btn { font-size: 14px; line-height: 17px; padding: 12.5px 18.5px; }
+  .btn { font-size: 14px; line-height: 17px; padding: 13px 18.5px 12px; }
 
   .experience { width: auto; margin: 72px 24px 0; }
   .experience__title { font-size: 22px; }
